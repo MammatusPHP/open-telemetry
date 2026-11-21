@@ -33,6 +33,10 @@ parameters:
 			identifier: staticMethod.internal
 			path: ../../tests/WithInMemoryTracer.php
 		-
+			# Hooks reads these through reflection
+			message: '#^Property .+ is (never read|never written|unused)#'
+			path: ../../tests/WithSpan/Fixture/*
+		-
 			message: '#.*blocks the event loop.*#'
 			path: ../../tests/**
 		-

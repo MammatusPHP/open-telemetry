@@ -25,6 +25,14 @@ class Greeter
     }
 
     #[WithSpan]
+    public function withRenamed(
+        #[SpanAttribute('github.event')]
+        string $event,
+    ): string {
+        return $event;
+    }
+
+    #[WithSpan]
     public function withPayload(
         #[SpanAttribute]
         Payload $payload,
@@ -72,6 +80,16 @@ class Greeter
         object $object,
     ): string {
         return $object::class;
+    }
+
+    #[WithSpan]
+    public function withObjectAndName(
+        #[SpanAttribute]
+        object $object,
+        #[SpanAttribute]
+        string $name,
+    ): string {
+        return $name . '-' . $object::class;
     }
 
     #[WithSpan]
