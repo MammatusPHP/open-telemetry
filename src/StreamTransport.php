@@ -31,9 +31,7 @@ final readonly class StreamTransport implements TransportInterface
         return $this->contentType;
     }
 
-    /**
-     * @phpstan-ignore missingType.generics,ergebnis.noParameterWithNullDefaultValue,ergebnis.noParameterWithNullableTypeDeclaration
-     */
+    /** @phpstan-ignore missingType.generics */
     public function send(string $payload, CancellationInterface|null $cancellation = null): FutureInterface
     {
         $this->stream->write($payload);
@@ -41,13 +39,11 @@ final readonly class StreamTransport implements TransportInterface
         return new CompletedFuture(null);
     }
 
-    /** @phpstan-ignore ergebnis.noParameterWithNullableTypeDeclaration,ergebnis.noParameterWithNullDefaultValue */
     public function shutdown(CancellationInterface|null $cancellation = null): bool
     {
         return true;
     }
 
-    /** @phpstan-ignore ergebnis.noParameterWithNullableTypeDeclaration,ergebnis.noParameterWithNullDefaultValue */
     public function forceFlush(CancellationInterface|null $cancellation = null): bool
     {
         return true;

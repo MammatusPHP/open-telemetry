@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mammatus\Tests\OpenTelemetry;
 
+use ArrayObject;
 use Mammatus\LifeCycleEvents\Kernel;
 use Mammatus\LifeCycleEvents\Shutdown;
 use Mammatus\OpenTelemetry\Otlp;
@@ -37,17 +38,14 @@ final class OtlpTest extends AsyncTestCase
     {
         /** @phpstan-ignore staticMethod.internal */
         Globals::reset();
-        $urls    = [];
+        /** @var ArrayObject<int, string> $urls */
+        $urls    = new ArrayObject();
         $browser = Mockery::mock(Browser::class);
-        $browser->shouldReceive('request')->andReturnUsing(static function (string $method, string $url) use (&$urls): mixed {
+        $browser->shouldReceive('request')->andReturnUsing(static function (string $method, string $url) use ($urls): mixed {
             $urls[] = $url;
 
             return resolve(new Response());
         });
-        $exports = static function (string $signal) use (&$urls): int {
-            return count(array_filter($urls, static fn (string $url): bool => str_ends_with($url, '/v1/' . $signal)));
-        };
-
         $otlp = new Otlp($browser);
         $otlp->kernel(new Kernel());
 
@@ -56,19 +54,19 @@ final class OtlpTest extends AsyncTestCase
             $tracer->spanBuilder('span')->startSpan()->end();
         }
 
-        self::assertSame(0, $exports('traces'));
+        self::assertSame(0, $this->exports($urls, 'traces'));
         $tracer->spanBuilder('span')->startSpan()->end();
-        self::assertSame(1, $exports('traces'), 'Spans are exported in batches of 13');
+        self::assertSame(1, $this->exports($urls, 'traces'), 'Spans are exported in batches of 13');
 
         $tracer->spanBuilder('span')->startSpan()->end();
         Globals::meterProvider()->getMeter('test')->createCounter('counter')->add(1);
         Globals::loggerProvider()->getLogger('test')->emit(new LogRecord('message'));
 
         await(sleep(0.5));
-        self::assertSame([1, 0, 0], [$exports('traces'), $exports('metrics'), $exports('logs')], 'Nothing is flushed before a second has passed');
+        self::assertSame([1, 0, 0], [$this->exports($urls, 'traces'), $this->exports($urls, 'metrics'), $this->exports($urls, 'logs')], 'Nothing is flushed before a second has passed');
 
         await(sleep(0.6));
-        self::assertSame([2, 1, 1], [$exports('traces'), $exports('metrics'), $exports('logs')], 'Every provider is flushed each second');
+        self::assertSame([2, 1, 1], [$this->exports($urls, 'traces'), $this->exports($urls, 'metrics'), $this->exports($urls, 'logs')], 'Every provider is flushed each second');
 
         $otlp->shutdown(new Shutdown());
         await(sleep(3.1));
@@ -89,8 +87,9 @@ final class OtlpTest extends AsyncTestCase
     #[Test]
     public function shutdownWithoutKernel(): void
     {
-        $rejections = [];
-        $previous   = set_rejection_handler(static function (Throwable $throwable) use (&$rejections): void {
+        /** @var ArrayObject<int, Throwable> $rejections */
+        $rejections = new ArrayObject();
+        $previous   = set_rejection_handler(static function (Throwable $throwable) use ($rejections): void {
             $rejections[] = $throwable;
         });
 
@@ -104,6 +103,18 @@ final class OtlpTest extends AsyncTestCase
             set_rejection_handler($previous);
         }
 
-        self::assertSame([], $rejections);
+        self::assertSame([], $rejections->getArrayCopy());
+    }
+
+    /**
+     * Counts the exports so far of one signal: `traces`, `metrics` or `logs`
+     *
+     * @param ArrayObject<int, string> $urls
+     *
+     * @phpstan-impure
+     */
+    private function exports(ArrayObject $urls, string $signal): int
+    {
+        return count(array_filter($urls->getArrayCopy(), static fn (string $url): bool => str_ends_with($url, '/v1/' . $signal)));
     }
 }

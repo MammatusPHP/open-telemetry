@@ -76,9 +76,7 @@ final class PsrTransport implements TransportInterface
         });
     }
 
-    /**
-     * @phpstan-ignore missingType.generics,ergebnis.noParameterWithNullDefaultValue,ergebnis.noParameterWithNullableTypeDeclaration
-     */
+    /** @phpstan-ignore missingType.generics */
     public function send(string $payload, CancellationInterface|null $cancellation = null): FutureInterface
     {
         if ($this->closed) {
@@ -165,7 +163,6 @@ final class PsrTransport implements TransportInterface
         return $encodings;
     }
 
-    /** @phpstan-ignore ergebnis.noParameterWithNullableTypeDeclaration,ergebnis.noParameterWithNullDefaultValue */
     public function shutdown(CancellationInterface|null $cancellation = null): bool
     {
         if ($this->closed || $this->shutdownCalled) {
@@ -183,7 +180,6 @@ final class PsrTransport implements TransportInterface
         return true;
     }
 
-    /** @phpstan-ignore ergebnis.noParameterWithNullableTypeDeclaration,ergebnis.noParameterWithNullDefaultValue */
     public function forceFlush(CancellationInterface|null $cancellation = null): bool
     {
         return ! $this->closed;
