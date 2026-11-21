@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mammatus\Tests\OpenTelemetry\Composer;
 
 use Mammatus\OpenTelemetry\Composer\Item;
+use Mammatus\OpenTelemetry\Composer\WithSpanItem;
 use Mammatus\OpenTelemetry\Composer\WithSpanRegisterer;
 use PHPUnit\Framework\Attributes\Before;
 use PHPUnit\Framework\Attributes\Test;
@@ -13,7 +14,6 @@ use WyriHaximus\AsyncTestUtilities\AsyncTestCase;
 use function file_get_contents;
 use function file_put_contents;
 use function mkdir;
-use function substr_count;
 
 final class WithSpanRegistererTest extends AsyncTestCase
 {
@@ -31,7 +31,7 @@ final class WithSpanRegistererTest extends AsyncTestCase
         new WithSpanRegisterer()->compile(
             $this->projectRoot,
             GenerativePluginProject::nonItem(),
-            Item::forFileName('src/Target.php'),
+            new Item('vendor/react/async/src/functions.php'),
         );
 
         self::assertFileDoesNotExist($this->projectRoot . 'src/WithSpan/Registrar.php');
@@ -54,20 +54,24 @@ final class WithSpanRegistererTest extends AsyncTestCase
     {
         new WithSpanRegisterer()->compile(
             $this->projectRoot,
+            GenerativePluginProject::nonItem(),
             /** @phpstan-ignore argument.type */
-            Item::forClass('Acme\\Greeter'),
+            new WithSpanItem('Acme\\Other'),
             /** @phpstan-ignore argument.type */
-            Item::forClass('Acme\\Greeter'),
+            new WithSpanItem('Acme\\Greeter'),
             /** @phpstan-ignore argument.type */
-            Item::forClass('Acme\\Other'),
+            new WithSpanItem('Acme\\Greeter'),
         );
 
         $contents = file_get_contents($this->projectRoot . 'src/WithSpan/Registrar.php');
         self::assertIsString($contents);
         self::assertStringContainsString('implements AsyncListener', $contents);
-        self::assertStringContainsString('function kernel(Kernel $kernel)', $contents);
-        self::assertStringContainsString('Hooks::registerClass(\\Acme\\Greeter::class);', $contents);
-        self::assertStringContainsString('Hooks::registerClass(\\Acme\\Other::class);', $contents);
-        self::assertSame(1, substr_count($contents, 'Acme\\Greeter::class'));
+        self::assertStringContainsString(
+            "    public function kernel(Kernel \$kernel): void\n    {\n" .
+            "        Hooks::registerClass(\\Acme\\Greeter::class);\n" .
+            "        Hooks::registerClass(\\Acme\\Other::class);\n" .
+            "    }\n",
+            $contents,
+        );
     }
 }

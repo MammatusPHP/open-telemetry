@@ -11,20 +11,11 @@ use WyriHaximus\AsyncTestUtilities\AsyncTestCase;
 final class ItemTest extends AsyncTestCase
 {
     #[Test]
-    public function jsonSerializeFileName(): void
+    public function jsonSerialize(): void
     {
-        self::assertSame(
-            ['fileName' => 'vendor/react/async/src/functions.php'],
-            Item::forFileName('vendor/react/async/src/functions.php')->jsonSerialize(),
-        );
-    }
+        $item = new Item('vendor/react/async/src/functions.php');
 
-    #[Test]
-    public function jsonSerializeClass(): void
-    {
-        self::assertSame(
-            ['class' => self::class],
-            Item::forClass(self::class)->jsonSerialize(),
-        );
+        self::assertSame('vendor/react/async/src/functions.php', $item->path);
+        self::assertSame(['path' => 'vendor/react/async/src/functions.php'], $item->jsonSerialize());
     }
 }

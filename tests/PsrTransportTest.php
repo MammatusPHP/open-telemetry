@@ -7,11 +7,13 @@ namespace Mammatus\Tests\OpenTelemetry;
 use BadMethodCallException;
 use Exception;
 use GuzzleHttp\Psr7\Response;
+use GuzzleHttp\Psr7\Utils;
 use Http\Discovery\Psr17FactoryDiscovery;
 use Mammatus\OpenTelemetry\PsrStreamFactory;
 use Mammatus\OpenTelemetry\PsrTransport;
 use Mockery;
 use OpenTelemetry\SDK\Common\Export\TransportFactoryInterface;
+use OpenTelemetry\SDK\Common\Future\ErrorFuture;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Client\ClientInterface;
@@ -65,16 +67,50 @@ final class PsrTransportTest extends AsyncTestCase
     }
 
     #[Test]
-    public function sendWithContentEncodingResponse(): void
+    #[DataProvider('provideContentEncodings')]
+    public function sendWithContentEncodingResponse(string $contentEncoding): void
     {
         $client  = Mockery::mock(ClientInterface::class);
         $encoded = gzencode('decoded');
         self::assertIsString($encoded);
-        $client->shouldReceive('sendRequest')->once()->andReturn(new Response(200, ['Content-Encoding' => [' GZIP ']], $encoded));
+        $client->shouldReceive('sendRequest')->once()->andReturn(new Response(200, ['Content-Encoding' => [$contentEncoding]], $encoded));
 
         $transport = $this->createTransport($client);
 
         self::assertSame('decoded', $transport->send('payload')->await());
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function provideContentEncodings(): iterable
+    {
+        yield 'upper case with surrounding spaces' => [' GZIP '];
+        yield 'empty encoding before gzip' => [', gzip'];
+        yield 'identity before gzip' => ['identity, gzip'];
+    }
+
+    #[Test]
+    #[DataProvider('provideResponseBodySizeLimit')]
+    public function sendResponseBodySizeLimit(int $size, bool $tooLarge): void
+    {
+        // The reported size is checked before reading, so a small body claiming $size bytes avoids allocating 10 MB
+        $client = Mockery::mock(ClientInterface::class);
+        $client->shouldReceive('sendRequest')->once()->andReturn(new Response(200, [], Utils::streamFor('body', ['size' => $size])));
+
+        $transport = $this->createTransport($client);
+
+        if ($tooLarge) {
+            $this->expectException(RuntimeException::class);
+            $this->expectExceptionMessageIsOrContains('Response body exceeds the limit of 10000000 bytes');
+        }
+
+        self::assertSame('body', $transport->send('payload')->await());
+    }
+
+    /** @return iterable<string, array{int, bool}> */
+    public static function provideResponseBodySizeLimit(): iterable
+    {
+        yield 'exactly at the limit' => [10_000_000, false];
+        yield 'one byte over the limit' => [10_000_001, true];
     }
 
     #[Test]
@@ -128,17 +164,48 @@ final class PsrTransportTest extends AsyncTestCase
     }
 
     #[Test]
-    public function sendClientError(): void
+    #[DataProvider('provideNonRetryableStatusCodes')]
+    public function sendClientError(int $statusCode): void
     {
         $client = Mockery::mock(ClientInterface::class);
-        $client->shouldReceive('sendRequest')->once()->andReturn(new Response(404, [], ''));
+        $client->shouldReceive('sendRequest')->once()->andReturn(new Response($statusCode, [], ''));
 
-        $transport = $this->createTransport($client);
+        $future = $this->createTransport($client)->send('payload');
+        self::assertInstanceOf(ErrorFuture::class, $future);
 
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessageIsOrContains('Not Found');
+        $this->expectExceptionCode($statusCode);
 
-        $transport->send('payload')->await();
+        $future->await();
+    }
+
+    /** @return iterable<string, array{int}> */
+    public static function provideNonRetryableStatusCodes(): iterable
+    {
+        foreach ([400, 404, 407, 409, 428, 430, 499] as $statusCode) {
+            yield (string) $statusCode => [$statusCode];
+        }
+    }
+
+    #[Test]
+    #[DataProvider('provideRetryableStatusCodes')]
+    public function sendRetryableStatusCode(int $statusCode): void
+    {
+        $client = Mockery::mock(ClientInterface::class);
+        $client->shouldReceive('sendRequest')->once()->andReturn(new Response($statusCode, [], ''));
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessageIsOrContains('Export retry limit exceeded');
+
+        $this->createTransport($client, maxRetries: 0)->send('payload')->await();
+    }
+
+    /** @return iterable<string, array{int}> */
+    public static function provideRetryableStatusCodes(): iterable
+    {
+        foreach ([199, 300, 399, 408, 429, 500, 503] as $statusCode) {
+            yield (string) $statusCode => [$statusCode];
+        }
     }
 
     #[Test]
@@ -147,12 +214,13 @@ final class PsrTransportTest extends AsyncTestCase
         $client = Mockery::mock(ClientInterface::class);
         $client->shouldReceive('sendRequest')->once()->andThrow(new Exception('boom'));
 
-        $transport = $this->createTransport($client);
+        $future = $this->createTransport($client)->send('payload');
+        self::assertInstanceOf(ErrorFuture::class, $future);
 
         $this->expectException(Throwable::class);
         $this->expectExceptionMessageIsOrContains('boom');
 
-        $transport->send('payload')->await();
+        $future->await();
     }
 
     #[Test]

@@ -9,13 +9,18 @@ use Mammatus\Tests\OpenTelemetry\WithInMemoryTracer;
 use Mammatus\Tests\OpenTelemetry\WithSpan\Fixture\ChildGreeter;
 use Mammatus\Tests\OpenTelemetry\WithSpan\Fixture\Greeter;
 use Mammatus\Tests\OpenTelemetry\WithSpan\Fixture\Named;
+use Mammatus\Tests\OpenTelemetry\WithSpan\Fixture\OtherGreeter;
 use Mammatus\Tests\OpenTelemetry\WithSpan\Fixture\Payload;
 use Mammatus\Tests\OpenTelemetry\WithSpan\Fixture\Plain;
+use Mammatus\Tests\OpenTelemetry\WithSpan\Fixture\RegisteredTwice;
+use OpenTelemetry\API\Trace\StatusCode;
 use OpenTelemetry\SDK\Trace\SpanDataInterface;
 use OpenTelemetry\SDK\Trace\SpanExporter\InMemoryExporter;
 use OpenTelemetry\SDK\Trace\TracerProvider;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
+use stdClass;
 use WyriHaximus\AsyncTestUtilities\AsyncTestCase;
 
 use function array_key_last;
@@ -104,6 +109,71 @@ final class HooksTest extends AsyncTestCase
             'mixedParams',
             ['name' => 'kept'],
         ];
+
+        $objects = [
+            'object with only a type' => [self::object(['type' => 'sea']), ['object' => stdClass::class]],
+            'object with a null type' => [self::object(['type' => null, 'file' => 'a.jpg']), ['object.file' => 'a.jpg']],
+            'object with a null file' => [self::object(['type' => 'sea', 'file' => null]), ['object.type' => 'sea']],
+            'object with a non scalar type' => [self::object(['type' => ['sea'], 'file' => 'a.jpg']), ['object' => stdClass::class]],
+            'object with a non scalar file' => [self::object(['type' => 'sea', 'file' => ['a.jpg']]), ['object' => stdClass::class]],
+        ];
+        foreach ($objects as $case => [$object, $expectedAttributes]) {
+            yield $case => [
+                static function (Greeter $greeter) use ($object): void {
+                    $greeter->withObject($object);
+                },
+                'withObject',
+                $expectedAttributes,
+            ];
+        }
+    }
+
+    /** @param array<string, mixed> $properties */
+    private static function object(array $properties): stdClass
+    {
+        $object = new stdClass();
+        foreach ($properties as $name => $value) {
+            $object->{$name} = $value;
+        }
+
+        return $object;
+    }
+
+    #[Test]
+    public function registerClassRecordsThrownExceptionOnSpan(): void
+    {
+        $this->withTracer(static function (InMemoryExporter $exporter, TracerProvider $tracerProvider): void {
+            Hooks::registerClass(Greeter::class);
+
+            try {
+                new Greeter()->fail();
+            } catch (RuntimeException) {
+            }
+
+            $tracerProvider->forceFlush();
+            /** @var list<SpanDataInterface> $spans */
+            $spans = $exporter->getSpans();
+            self::assertCount(1, $spans);
+            self::assertSame(StatusCode::STATUS_ERROR, $spans[0]->getStatus()->getCode());
+            self::assertSame('nope', $spans[0]->getStatus()->getDescription());
+        });
+    }
+
+    #[Test]
+    public function registerClassTracksMethodsPerClass(): void
+    {
+        $this->withTracer(static function (InMemoryExporter $exporter, TracerProvider $tracerProvider): void {
+            Hooks::registerClass(Greeter::class);
+            Hooks::registerClass(OtherGreeter::class);
+
+            self::assertSame('other-world', new OtherGreeter()->hello('world'));
+
+            $tracerProvider->forceFlush();
+            /** @var list<SpanDataInterface> $spans */
+            $spans = $exporter->getSpans();
+            self::assertCount(1, $spans);
+            self::assertSame(OtherGreeter::class . '::hello', $spans[0]->getName());
+        });
     }
 
     #[Test]
@@ -123,10 +193,10 @@ final class HooksTest extends AsyncTestCase
     public function registerClassIsIdempotent(): void
     {
         $this->withTracer(static function (InMemoryExporter $exporter, TracerProvider $tracerProvider): void {
-            Hooks::registerClass(Greeter::class);
-            Hooks::registerClass(Greeter::class);
+            Hooks::registerClass(RegisteredTwice::class);
+            Hooks::registerClass(RegisteredTwice::class);
 
-            self::assertSame('hello-world', new Greeter()->hello('world'));
+            self::assertSame('hello', new RegisteredTwice()->hello());
 
             $tracerProvider->forceFlush();
             self::assertCount(1, $exporter->getSpans());

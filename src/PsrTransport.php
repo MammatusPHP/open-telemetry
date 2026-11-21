@@ -30,8 +30,8 @@ use function trim;
 
 // phpcs:disable
 /**
- * @psalm-template CONTENT_TYPE of string
- * @template-implements TransportInterface<CONTENT_TYPE>
+ * @psalm-template TContentType of string
+ * @template-implements TransportInterface<TContentType>
  */
 final class PsrTransport implements TransportInterface
 {
@@ -43,7 +43,7 @@ final class PsrTransport implements TransportInterface
     private bool $shutdownCalled = false;
 
     /**
-     * @psalm-param CONTENT_TYPE $contentType
+     * @psalm-param TContentType $contentType
      */
     public function __construct(
         private readonly ClientInterface $client,
@@ -120,7 +120,7 @@ final class PsrTransport implements TransportInterface
             }
 
             if ($retries >= $this->maxRetries) {
-                return new ErrorFuture(new RuntimeException('Export retry limit exceeded', 0, $e));
+                return new ErrorFuture(new RuntimeException('Export retry limit exceeded', previous: $e));
             }
 
             /** @phpstan-ignore staticMethod.internalClass */

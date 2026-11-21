@@ -6,72 +6,64 @@ namespace Mammatus\Tests\OpenTelemetry\Composer;
 
 use Mammatus\OpenTelemetry\Composer\Item;
 use Mammatus\OpenTelemetry\Composer\MonkeyPatcher;
-use PHPUnit\Framework\Attributes\DataProvider;
+use Mammatus\OpenTelemetry\Composer\WithSpanItem;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Test;
+use stdClass;
 use WyriHaximus\AsyncTestUtilities\AsyncTestCase;
 
-use function dirname;
 use function file_get_contents;
 use function file_put_contents;
-use function is_dir;
 use function mkdir;
+use function substr_count;
 
 final class MonkeyPatcherTest extends AsyncTestCase
 {
     use UsesGenerativePluginProjectRoot;
 
-    #[Test]
-    #[DoesNotPerformAssertions]
-    public function compileSkipsNonItems(): void
-    {
-        new MonkeyPatcher()->compile($this->projectRoot, GenerativePluginProject::nonItem());
-    }
+    private const string FUNCTIONS_FILE = 'vendor/react/async/src/functions.php';
 
     #[Test]
     #[DoesNotPerformAssertions]
-    public function compileSkipsWhenFileCannotBeRead(): void
+    public function compileSkipsWhenNoItems(): void
     {
-        new MonkeyPatcher()->compile($this->projectRoot, Item::forFileName('src/does-not-exist.php'));
+        new MonkeyPatcher()->compile($this->projectRoot);
     }
 
     #[Test]
-    public function compileMonkeyPatchesReactAsyncReferences(): void
+    public function compileSkipsAlreadyPatched(): void
     {
-        $relativePath = 'src/Target.php';
-        $absolutePath = $this->projectRoot . $relativePath;
-        file_put_contents($absolutePath, GenerativePluginProject::REACT_ASYNC_SOURCE);
+        $patched = '<?php namespace React\Async; function async_original(callable $function): callable { return $function; }';
+        $this->writeFunctionsFile($patched);
 
-        new MonkeyPatcher()->compile($this->projectRoot, Item::forFileName($relativePath));
+        new MonkeyPatcher()->compile($this->projectRoot, new Item(self::FUNCTIONS_FILE));
 
-        $contents = file_get_contents($absolutePath);
+        self::assertSame($patched, file_get_contents($this->projectRoot . self::FUNCTIONS_FILE));
+    }
+
+    #[Test]
+    public function compilePatchesReactAsyncFunctionsFileOnce(): void
+    {
+        $this->writeFunctionsFile('<?php namespace React\Async; function async(callable $function): callable { return $function; }');
+
+        // Every react/async class yields an item for the same functions file
+        new MonkeyPatcher()->compile(
+            $this->projectRoot,
+            new WithSpanItem(stdClass::class),
+            new Item('vendor/react/async/src/missing.php'),
+            new Item(self::FUNCTIONS_FILE),
+            new Item(self::FUNCTIONS_FILE),
+        );
+
+        $contents = file_get_contents($this->projectRoot . self::FUNCTIONS_FILE);
         self::assertIsString($contents);
-        self::assertStringContainsString('Mammatus\OpenTelemetry\async', $contents);
-        self::assertStringNotContainsString('React\Async\async', $contents);
+        self::assertSame(1, substr_count($contents, 'function async_original(callable $function): callable'));
+        self::assertSame(1, substr_count($contents, '\\Mammatus\\OpenTelemetry\\async($function)'));
     }
 
-    #[Test]
-    #[DataProvider('provideSkippedRelativePaths')]
-    public function compileSkipsProtectedRelativePaths(string $relativePath): void
+    private function writeFunctionsFile(string $contents): void
     {
-        $absolutePath = $this->projectRoot . $relativePath;
-        $parentPath   = dirname($absolutePath);
-        if (! is_dir($parentPath)) {
-            mkdir($parentPath, recursive: true);
-        }
-
-        file_put_contents($absolutePath, GenerativePluginProject::REACT_ASYNC_SOURCE);
-
-        new MonkeyPatcher()->compile($this->projectRoot, Item::forFileName($relativePath));
-
-        self::assertSame(GenerativePluginProject::REACT_ASYNC_SOURCE, file_get_contents($absolutePath));
-    }
-
-    /** @return iterable<string, array{string}> */
-    public static function provideSkippedRelativePaths(): iterable
-    {
-        yield 'functions' => ['src/functions.php'];
-        yield 'monkeyPatcher' => ['src/Composer/MonkeyPatcher.php'];
-        yield 'withSpanRegisterer' => ['src/Composer/WithSpanRegisterer.php'];
+        mkdir($this->projectRoot . 'vendor/react/async/src', recursive: true);
+        file_put_contents($this->projectRoot . self::FUNCTIONS_FILE, $contents);
     }
 }

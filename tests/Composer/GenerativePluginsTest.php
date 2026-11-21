@@ -15,25 +15,30 @@ final class GenerativePluginsTest extends AsyncTestCase
 {
     use AssertsGenerativePlugin;
 
-    /** @return iterable<string, array{class-string<GenerativePlugin>, string, string, string}> */
+    /** @return iterable<string, array{pluginClass: class-string<GenerativePlugin>, init: string, collected: string, completion: string, expectedCollectors: int<0, max>}> */
     public static function providePlugins(): iterable
     {
         yield 'monkey-patcher' => [
-            MonkeyPatcher::class,
-            'Locating files to monkey patch',
-            'Found %d file(s) to monkey patch',
-            'Monkey Patched React\Async\async to Mammatus\OpenTelemetry\async in %s second(s)',
+            'pluginClass' => MonkeyPatcher::class,
+            'init' => 'Locating react/async functions file',
+            'collected' => 'Found %d file(s) to monkey patch',
+            'completion' => 'Monkey Patched React\Async\async to Mammatus\OpenTelemetry\async in %s second(s)',
+            'expectedCollectors' => 1,
         ];
 
         yield 'with-span-registerer' => [
-            WithSpanRegisterer::class,
-            'Locating #[WithSpan] classes',
-            'Found %d #[WithSpan] class(es)',
-            'Generated WithSpan registrar in %s second(s)',
+            'pluginClass' => WithSpanRegisterer::class,
+            'init' => 'Locating #[WithSpan] classes',
+            'collected' => 'Found %d #[WithSpan] class(es)',
+            'completion' => 'Generated WithSpan registrar in %s second(s)',
+            'expectedCollectors' => 1,
         ];
     }
 
-    /** @param class-string<GenerativePlugin> $pluginClass */
+    /**
+     * @param class-string<GenerativePlugin> $pluginClass
+     * @param int<0, max>                    $expectedCollectors
+     */
     #[Test]
     #[DataProvider('providePlugins')]
     public function metadata(
@@ -41,9 +46,10 @@ final class GenerativePluginsTest extends AsyncTestCase
         string $init,
         string $collected,
         string $completion,
+        int $expectedCollectors,
     ): void {
         $this->assertGenerativePluginName($pluginClass);
         $this->assertGenerativePluginLog($pluginClass, $init, $collected, $completion);
-        $this->assertGenerativePluginHasFiltersAndCollectors(new $pluginClass());
+        $this->assertGenerativePluginHasFiltersAndCollectors(new $pluginClass(), $expectedCollectors);
     }
 }

@@ -18,11 +18,7 @@ final class WithSpanCollector implements ItemCollector
     /** @return iterable<ItemContract> */
     public function collect(ReflectionClass $class): iterable
     {
-        foreach ($class->getMethods() as $method) {
-            if ($method->getDeclaringClass()->getName() !== $class->getName()) {
-                continue;
-            }
-
+        foreach ($class->getImmediateMethods() as $method) {
             $attributeNames = array_map(
                 static fn (ReflectionAttribute $attribute): string => $attribute->getName(),
                 $method->getAttributes(),
@@ -31,9 +27,9 @@ final class WithSpanCollector implements ItemCollector
                 continue;
             }
 
-            yield Item::forClass($class->getName());
+            yield new WithSpanItem($class->getName());
 
-            return;
+            break;
         }
     }
 }

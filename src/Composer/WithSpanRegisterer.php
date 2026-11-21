@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace Mammatus\OpenTelemetry\Composer;
 
+use WyriHaximus\Composer\GenerativePluginTooling\Filter\Operators\LogicalOr;
+use WyriHaximus\Composer\GenerativePluginTooling\Filter\Package\ComposerJsonRequiresSpecificPackage;
+use WyriHaximus\Composer\GenerativePluginTooling\Filter\Package\PackageType;
 use WyriHaximus\Composer\GenerativePluginTooling\GenerativePlugin;
 use WyriHaximus\Composer\GenerativePluginTooling\Helper\Remove;
 use WyriHaximus\Composer\GenerativePluginTooling\Helper\TwigFile;
 use WyriHaximus\Composer\GenerativePluginTooling\Item as ItemContract;
 use WyriHaximus\Composer\GenerativePluginTooling\LogStages;
 
-use function array_values;
 use function count;
 use function ksort;
 
@@ -34,7 +36,10 @@ final class WithSpanRegisterer implements GenerativePlugin
     /** @inheritDoc */
     public function filters(): iterable
     {
-        yield from Plugin::packageFilters('open-telemetry/api');
+        yield from LogicalOr::create(
+            new ComposerJsonRequiresSpecificPackage('open-telemetry/api', PackageType::PRODUCTION),
+            new ComposerJsonRequiresSpecificPackage('open-telemetry/api', PackageType::DEVELOPMENT),
+        );
     }
 
     /** @inheritDoc */
@@ -48,13 +53,11 @@ final class WithSpanRegisterer implements GenerativePlugin
         /** @var array<string, string> $withSpanClasses */
         $withSpanClasses = [];
         foreach ($items as $item) {
-            if (! ($item instanceof Item) || $item->class === null) {
+            if (! ($item instanceof WithSpanItem)) {
                 continue;
             }
 
-            /** @var class-string $class */
-            $class                   = $item->class;
-            $withSpanClasses[$class] = $class;
+            $withSpanClasses[$item->class] = $item->class;
         }
 
         ksort($withSpanClasses);
@@ -68,7 +71,7 @@ final class WithSpanRegisterer implements GenerativePlugin
         TwigFile::render(
             $rootPath . '/etc/generated_templates/WithSpanRegistrar.php.twig',
             $registrarPath,
-            ['classes' => array_values($withSpanClasses)],
+            ['classes' => $withSpanClasses],
         );
     }
 }

@@ -1,8 +1,18 @@
 {
     "timeout": 300,
+    "testFrameworkOptions": "--cache-directory=./var/phpunit/cache",
     "source": {
         "directories": [
             "../../src"
+        ],
+        // Loaded through Composer's autoload files before Infection's include interceptor is in place, so mutants never run
+        "excludes": [
+            "register.php",
+            "Bootstrap.php",
+            "functions.php",
+            "OtlpHttpTransportFactory.php",
+            "StreamTransportFactory.php",
+            "Fiber/Factory.php"
         ]
     },
     "logs": {
@@ -15,9 +25,31 @@
     "mutators": {
         "@default": true,
         "ArrayItemRemoval": false,
+        "UnwrapStrReplace": {
+            "ignore": [
+                // Swapping DIRECTORY_SEPARATOR and / is a no-op on the Linux CI and containers
+                "Mammatus\\OpenTelemetry\\Composer\\ProjectRoot::relativePath",
+                "Mammatus\\OpenTelemetry\\Composer\\ProjectRoot::absolutePath"
+            ]
+        },
+        // Once closed, shutdownMode is never read again, so skipping the guard only adds a redundant timer
+        "LogicalOr": {
+            "ignore": [
+                "Mammatus\\OpenTelemetry\\PsrTransport::enterShutdownMode"
+            ]
+        },
+        "ReturnRemoval": {
+            "ignore": [
+                "Mammatus\\OpenTelemetry\\PsrTransport::enterShutdownMode"
+            ]
+        },
         "MethodCallRemoval": {
             "ignore": [
                 "Mammatus\\ContainerFactory::create"
+            ],
+            "ignoreSourceCodeByRegex": [
+                // Only delays closing the transports until after the providers have already shut them down
+                ".*\\$this->transportFactory->enterShutdownMode\\(\\);"
             ]
         }
     },
