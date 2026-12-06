@@ -20,7 +20,7 @@ final class Factory
     public static function init(): void
     {
         if (self::fibersEnabled()) {
-            // @codeCoverageIgnoreStart — ZendObserverFiber owns context; Observer is not registered.
+            // @codeCoverageIgnoreStart ZendObserverFiber owns context, so Observer is not registered.
             return;
             // @codeCoverageIgnoreEnd
         }

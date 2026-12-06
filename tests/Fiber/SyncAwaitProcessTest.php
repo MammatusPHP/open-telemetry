@@ -43,7 +43,7 @@ final class SyncAwaitProcessTest extends TestCase
 
             if (PHP_OS_FAMILY === 'Windows') {
                 // putenv() and proc_open env= are unreliable on Windows CI; set in cmd line.
-                // Do not wrap in cmd /C "..." — escapeshellarg() quotes break nested parsing.
+                // Do not wrap in cmd /C "...", because escapeshellarg() quotes break nested parsing.
                 $command = 'set OTEL_PHP_FIBERS_ENABLED=false&& '
                     . escapeshellarg(PHP_BINARY)
                     . ' -d display_errors=0 '

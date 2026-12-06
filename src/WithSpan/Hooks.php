@@ -33,7 +33,7 @@ use function sprintf;
  */
 final class Hooks
 {
-    /** @var array<string, true> */
+    /** @var array<class-string, array<string, true>> */
     private static array $registered = [];
 
     /**
@@ -48,11 +48,7 @@ final class Hooks
         }
 
         foreach (new ReflectionClass($class)->getMethods() as $method) {
-            if ($method->getDeclaringClass()->getName() !== $class) {
-                continue;
-            }
-
-            if ($method->getAttributes(WithSpan::class) === []) {
+            if ($method->getDeclaringClass()->getName() !== $class || $method->getAttributes(WithSpan::class) === []) {
                 continue;
             }
 
@@ -64,12 +60,11 @@ final class Hooks
     private static function registerMethod(string $class, ReflectionMethod $method): void
     {
         $methodName = $method->getName();
-        $key        = $class . '::' . $methodName;
-        if (array_key_exists($key, self::$registered)) {
+        if (self::$registered[$class][$methodName] ?? false) {
             return;
         }
 
-        self::$registered[$key] = true;
+        self::$registered[$class][$methodName] = true;
 
         $spanAttributeParams = [];
         foreach ($method->getParameters() as $index => $parameter) {

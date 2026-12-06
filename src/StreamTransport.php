@@ -12,13 +12,13 @@ use React\Stream\ThroughStream;
 
 // phpcs:disable
 /**
- * @psalm-template CONTENT_TYPE of string
- * @template-implements TransportInterface<CONTENT_TYPE>
+ * @psalm-template TContentType of string
+ * @template-implements TransportInterface<TContentType>
  */
 final readonly class StreamTransport implements TransportInterface
 {
     /**
-     * @psalm-param CONTENT_TYPE $contentType
+     * @psalm-param TContentType $contentType
      */
     public function __construct(
         private ThroughStream           $stream,

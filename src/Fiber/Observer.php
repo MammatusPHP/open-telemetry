@@ -13,11 +13,11 @@ use Throwable;
 use function spl_object_id;
 
 /**
- * Propagates OpenTelemetry context across ReactPHP fiber suspend/resume when
- * ZendObserverFiber is not active (OTEL_PHP_FIBERS_ENABLED=false).
+ * Propagates OpenTelemetry context across ReactPHP fibers suspending and resuming when
+ * ZendObserverFiber is not active (native fiber tracking disabled through the environment).
  *
  * Matching {@see \Mammatus\OpenTelemetry\async()} forks once for the fiber lifetime.
- * This observer restores that fork on resume/throw only — it must not destroy the
+ * This observer restores that fork when resuming or throwing into the fiber. It must not destroy the
  * fork on suspend (that dropped #[WithSpan] scopes and corrupted the Zend heap),
  * and must not switch to a blank main on suspend (that broke WithSpanHandler attach).
  *

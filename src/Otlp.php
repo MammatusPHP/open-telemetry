@@ -34,8 +34,8 @@ use React\Http\Browser;
 use WyriHaximus\Broadcast\Contracts\Listener;
 
 /**
- * Sync {@see Listener}: {@see \OpenTelemetry\SDK\SdkBuilder::buildAndRegisterGlobal()} only
- * attaches the SDK to the current context scope. Running that inside {@see AsyncListener}'s
+ * Sync {@see Listener}: {@see \OpenTelemetry\SDK\SdkBuilder::buildAndRegisterGlobal()} attaches
+ * the SDK to nothing more than the current context scope. Running that inside {@see AsyncListener}'s
  * async() fiber made the providers vanish when the fiber ended, so WithSpan always hit
  * NoopTracerProvider.
  */
@@ -59,7 +59,7 @@ final class Otlp implements Listener
         $logsExporter           = new LogsExporterFactory($this->transportFactory)->create();
         $meterExporter          = new MetricExporterFactory($this->transportFactory)->create();
 
-        // @todo "The exporter MUST be paired with a periodic exporting MetricReader"
+        // The specification requires pairing the exporter with a periodic exporting MetricReader, which this is not yet
         $reader   = new ExportingReader($meterExporter);
         $resource = ResourceInfoFactory::defaultResource();
 
@@ -91,11 +91,10 @@ final class Otlp implements Listener
             ->withLoggerProvider($this->loggerProvider)
             ->withPropagator($propagator));
 
-        // Manual Shutdown listener owns provider teardown; PHP exit()/auto-shutdown
-        // re-entering providers after a React loop hang is a busy-loop footgun.
+        // Manual Shutdown listener owns provider teardown, so the builder's default of no auto-shutdown stays;
+        // PHP exit()/auto-shutdown re-entering providers after the React loop stopped responding is a busy-loop footgun.
         // Keep the scope so Context attach is not torn down by GC.
         $this->scope = Sdk::builder()
-            ->setAutoShutdown(false)
             ->setTracerProvider($this->tracerProvider)
             ->setLoggerProvider($this->loggerProvider)
             ->setMeterProvider($this->meterProvider)

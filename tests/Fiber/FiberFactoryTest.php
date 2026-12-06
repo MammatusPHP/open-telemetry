@@ -162,6 +162,47 @@ final class FiberFactoryTest extends AsyncTestCase
     }
 
     #[Test]
+    #[DataProvider('provideInterleavedSettlements')]
+    public function interleavedFibersResumeIntoTheirOwnContext(bool $reject): void
+    {
+        $this->withUserlandFibersInitialized(static function () use ($reject): void {
+            $key       = Context::createKey('interleaved');
+            $deferreds = ['first' => new Deferred(), 'second' => new Deferred()];
+            $promises  = [];
+            foreach ($deferreds as $value => $deferred) {
+                $promises[$value] = async(static function () use ($key, $value, $deferred): mixed {
+                    $scope = Context::getCurrent()->with($key, $value)->activate();
+
+                    try {
+                        try {
+                            await($deferred->promise());
+                        } catch (RuntimeException) {
+                            // A rejection resumes the fiber through Observer::throw()
+                        }
+
+                        return Context::getCurrent()->get($key);
+                    } finally {
+                        $scope->detach();
+                    }
+                })();
+            }
+
+            // Both fibers are suspended now, settling the first resumes it while the second was the last to run
+            foreach ($deferreds as $value => $deferred) {
+                $reject ? $deferred->reject(new RuntimeException()) : $deferred->resolve(null);
+                self::assertSame($value, await($promises[$value]));
+            }
+        });
+    }
+
+    /** @return iterable<string, array{bool}> */
+    public static function provideInterleavedSettlements(): iterable
+    {
+        yield 'resolve' => [false];
+        yield 'reject' => [true];
+    }
+
+    #[Test]
     public function awaitFromSyncContext(): void
     {
         Factory::init();

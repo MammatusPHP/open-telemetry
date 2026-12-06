@@ -6,10 +6,16 @@ namespace Mammatus\Tests\OpenTelemetry\WithSpan\Fixture;
 
 use OpenTelemetry\API\Instrumentation\SpanAttribute;
 use OpenTelemetry\API\Instrumentation\WithSpan;
+use RuntimeException;
 
 /** @phpstan-ignore ergebnis.final */
 class Greeter
 {
+    public function withoutSpan(string $name): string
+    {
+        return $name;
+    }
+
     #[WithSpan]
     public function hello(
         #[SpanAttribute]
@@ -60,8 +66,17 @@ class Greeter
         return $ignored . '-' . $name;
     }
 
-    public function withoutSpan(string $name): string
+    #[WithSpan]
+    public function withObject(
+        #[SpanAttribute]
+        object $object,
+    ): string {
+        return $object::class;
+    }
+
+    #[WithSpan]
+    public function fail(): never
     {
-        return $name;
+        throw new RuntimeException('nope');
     }
 }

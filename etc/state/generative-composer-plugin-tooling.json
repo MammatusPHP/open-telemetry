@@ -2,11 +2,13 @@
     "classFilePaths": {
         "Mammatus\\OpenTelemetry\\Bootstrap": "src\/Bootstrap.php",
         "Mammatus\\OpenTelemetry\\Composer\\Collector": "src\/Composer\/Collector.php",
+        "Mammatus\\OpenTelemetry\\Composer\\IsPackage": "src\/Composer\/IsPackage.php",
         "Mammatus\\OpenTelemetry\\Composer\\Item": "src\/Composer\/Item.php",
         "Mammatus\\OpenTelemetry\\Composer\\MonkeyPatcher": "src\/Composer\/MonkeyPatcher.php",
         "Mammatus\\OpenTelemetry\\Composer\\Plugin": "src\/Composer\/Plugin.php",
         "Mammatus\\OpenTelemetry\\Composer\\ProjectRoot": "src\/Composer\/ProjectRoot.php",
         "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": "src\/Composer\/WithSpanCollector.php",
+        "Mammatus\\OpenTelemetry\\Composer\\WithSpanItem": "src\/Composer\/WithSpanItem.php",
         "Mammatus\\OpenTelemetry\\Composer\\WithSpanRegisterer": "src\/Composer\/WithSpanRegisterer.php",
         "Mammatus\\OpenTelemetry\\Fiber\\Factory": "src\/Fiber\/Factory.php",
         "Mammatus\\OpenTelemetry\\Fiber\\Observer": "src\/Fiber\/Observer.php",
@@ -121,6 +123,7 @@
         "OpenTelemetry\\SDK\\Common\\Time\\ClockInterface": "vendor\/open-telemetry\/sdk\/.\/Common\/Time\/ClockInterface.php",
         "OpenTelemetry\\SDK\\Common\\Util\\ClassConstantAccessor": "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/ClassConstantAccessor.php",
         "OpenTelemetry\\SDK\\Common\\Util\\ComposerHandler": "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/ComposerHandler.php",
+        "OpenTelemetry\\SDK\\Common\\Util\\LogsToLoggerTrait": "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/LogsToLoggerTrait.php",
         "OpenTelemetry\\SDK\\Common\\Util\\ShutdownHandler": "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/ShutdownHandler.php",
         "OpenTelemetry\\SDK\\Common\\Util\\WildcardListMatcher": "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/WildcardListMatcher.php",
         "OpenTelemetry\\SDK\\Common\\Util\\WildcardMatcher": "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/WildcardMatcher.php",
@@ -406,207 +409,69 @@
         "ReactInspector\\Filesystem\\FilesystemInstrumentation": "vendor\/react-inspector\/filesystem\/src\/FilesystemInstrumentation.php",
         "ReactInspector\\Socket\\ContextAwareConnection": "vendor\/react-inspector\/socket\/src\/ContextAwareConnection.php",
         "ReactInspector\\Socket\\SocketInstrumentation": "vendor\/react-inspector\/socket\/src\/SocketInstrumentation.php",
-        "React\\Dns\\Config\\Config": "vendor\/react\/dns\/src\/Config\/Config.php",
-        "React\\Dns\\Config\\HostsFile": "vendor\/react\/dns\/src\/Config\/HostsFile.php",
-        "React\\Dns\\Model\\Message": "vendor\/react\/dns\/src\/Model\/Message.php",
-        "React\\Dns\\Model\\Record": "vendor\/react\/dns\/src\/Model\/Record.php",
-        "React\\Dns\\Protocol\\BinaryDumper": "vendor\/react\/dns\/src\/Protocol\/BinaryDumper.php",
-        "React\\Dns\\Protocol\\Parser": "vendor\/react\/dns\/src\/Protocol\/Parser.php",
-        "React\\Dns\\Query\\CachingExecutor": "vendor\/react\/dns\/src\/Query\/CachingExecutor.php",
-        "React\\Dns\\Query\\CoopExecutor": "vendor\/react\/dns\/src\/Query\/CoopExecutor.php",
-        "React\\Dns\\Query\\ExecutorInterface": "vendor\/react\/dns\/src\/Query\/ExecutorInterface.php",
-        "React\\Dns\\Query\\FallbackExecutor": "vendor\/react\/dns\/src\/Query\/FallbackExecutor.php",
-        "React\\Dns\\Query\\HostsFileExecutor": "vendor\/react\/dns\/src\/Query\/HostsFileExecutor.php",
-        "React\\Dns\\Query\\Query": "vendor\/react\/dns\/src\/Query\/Query.php",
-        "React\\Dns\\Query\\RetryExecutor": "vendor\/react\/dns\/src\/Query\/RetryExecutor.php",
-        "React\\Dns\\Query\\SelectiveTransportExecutor": "vendor\/react\/dns\/src\/Query\/SelectiveTransportExecutor.php",
-        "React\\Dns\\Query\\TcpTransportExecutor": "vendor\/react\/dns\/src\/Query\/TcpTransportExecutor.php",
-        "React\\Dns\\Query\\TimeoutExecutor": "vendor\/react\/dns\/src\/Query\/TimeoutExecutor.php",
-        "React\\Dns\\Query\\UdpTransportExecutor": "vendor\/react\/dns\/src\/Query\/UdpTransportExecutor.php",
-        "React\\Dns\\Resolver\\Factory": "vendor\/react\/dns\/src\/Resolver\/Factory.php",
-        "React\\Dns\\Resolver\\Resolver": "vendor\/react\/dns\/src\/Resolver\/Resolver.php",
-        "React\\Dns\\Resolver\\ResolverInterface": "vendor\/react\/dns\/src\/Resolver\/ResolverInterface.php",
-        "React\\Filesystem\\AdapterInterface": "vendor\/react\/filesystem\/src\/AdapterInterface.php",
-        "React\\Filesystem\\Eio\\Adapter": "vendor\/react\/filesystem\/src\/Eio\/Adapter.php",
-        "React\\Filesystem\\Eio\\Directory": "vendor\/react\/filesystem\/src\/Eio\/Directory.php",
-        "React\\Filesystem\\Eio\\EventStream": "vendor\/react\/filesystem\/src\/Eio\/EventStream.php",
-        "React\\Filesystem\\Eio\\File": "vendor\/react\/filesystem\/src\/Eio\/File.php",
-        "React\\Filesystem\\Eio\\NotExist": "vendor\/react\/filesystem\/src\/Eio\/NotExist.php",
-        "React\\Filesystem\\Eio\\Poll": "vendor\/react\/filesystem\/src\/Eio\/Poll.php",
-        "React\\Filesystem\\Eio\\StatTrait": "vendor\/react\/filesystem\/src\/Eio\/StatTrait.php",
-        "React\\Filesystem\\Factory": "vendor\/react\/filesystem\/src\/Factory.php",
-        "React\\Filesystem\\Fallback\\Adapter": "vendor\/react\/filesystem\/src\/Fallback\/Adapter.php",
-        "React\\Filesystem\\Fallback\\Directory": "vendor\/react\/filesystem\/src\/Fallback\/Directory.php",
-        "React\\Filesystem\\Fallback\\File": "vendor\/react\/filesystem\/src\/Fallback\/File.php",
-        "React\\Filesystem\\Fallback\\NotExist": "vendor\/react\/filesystem\/src\/Fallback\/NotExist.php",
-        "React\\Filesystem\\Fallback\\StatTrait": "vendor\/react\/filesystem\/src\/Fallback\/StatTrait.php",
-        "React\\Filesystem\\FlagResolver": "vendor\/react\/filesystem\/src\/FlagResolver.php",
-        "React\\Filesystem\\FlagResolverInterface": "vendor\/react\/filesystem\/src\/FlagResolverInterface.php",
-        "React\\Filesystem\\ModeTypeDetector": "vendor\/react\/filesystem\/src\/ModeTypeDetector.php",
-        "React\\Filesystem\\Node\\DirectoryInterface": "vendor\/react\/filesystem\/src\/Node\/DirectoryInterface.php",
-        "React\\Filesystem\\Node\\FileInterface": "vendor\/react\/filesystem\/src\/Node\/FileInterface.php",
-        "React\\Filesystem\\Node\\NodeInterface": "vendor\/react\/filesystem\/src\/Node\/NodeInterface.php",
-        "React\\Filesystem\\Node\\NotExistInterface": "vendor\/react\/filesystem\/src\/Node\/NotExistInterface.php",
-        "React\\Filesystem\\PollInterface": "vendor\/react\/filesystem\/src\/PollInterface.php",
-        "React\\Filesystem\\Stat": "vendor\/react\/filesystem\/src\/Stat.php",
-        "React\\Filesystem\\TypeDetectorInterface": "vendor\/react\/filesystem\/src\/TypeDetectorInterface.php",
-        "React\\Filesystem\\Uv\\Adapter": "vendor\/react\/filesystem\/src\/Uv\/Adapter.php",
-        "React\\Filesystem\\Uv\\Directory": "vendor\/react\/filesystem\/src\/Uv\/Directory.php",
-        "React\\Filesystem\\Uv\\File": "vendor\/react\/filesystem\/src\/Uv\/File.php",
-        "React\\Filesystem\\Uv\\NotExist": "vendor\/react\/filesystem\/src\/Uv\/NotExist.php",
-        "React\\Filesystem\\Uv\\Poll": "vendor\/react\/filesystem\/src\/Uv\/Poll.php",
-        "React\\Filesystem\\Uv\\StatTrait": "vendor\/react\/filesystem\/src\/Uv\/StatTrait.php",
-        "React\\Http\\Browser": "vendor\/react\/http\/src\/Browser.php",
-        "React\\Http\\Client\\Client": "vendor\/react\/http\/src\/Client\/Client.php",
-        "React\\Http\\HttpServer": "vendor\/react\/http\/src\/HttpServer.php",
-        "React\\Http\\Io\\AbstractMessage": "vendor\/react\/http\/src\/Io\/AbstractMessage.php",
-        "React\\Http\\Io\\AbstractRequest": "vendor\/react\/http\/src\/Io\/AbstractRequest.php",
-        "React\\Http\\Io\\BufferedBody": "vendor\/react\/http\/src\/Io\/BufferedBody.php",
-        "React\\Http\\Io\\ChunkedDecoder": "vendor\/react\/http\/src\/Io\/ChunkedDecoder.php",
-        "React\\Http\\Io\\ChunkedEncoder": "vendor\/react\/http\/src\/Io\/ChunkedEncoder.php",
-        "React\\Http\\Io\\ClientConnectionManager": "vendor\/react\/http\/src\/Io\/ClientConnectionManager.php",
-        "React\\Http\\Io\\ClientRequestState": "vendor\/react\/http\/src\/Io\/ClientRequestState.php",
-        "React\\Http\\Io\\ClientRequestStream": "vendor\/react\/http\/src\/Io\/ClientRequestStream.php",
-        "React\\Http\\Io\\Clock": "vendor\/react\/http\/src\/Io\/Clock.php",
-        "React\\Http\\Io\\CloseProtectionStream": "vendor\/react\/http\/src\/Io\/CloseProtectionStream.php",
-        "React\\Http\\Io\\EmptyBodyStream": "vendor\/react\/http\/src\/Io\/EmptyBodyStream.php",
-        "React\\Http\\Io\\HttpBodyStream": "vendor\/react\/http\/src\/Io\/HttpBodyStream.php",
-        "React\\Http\\Io\\IniUtil": "vendor\/react\/http\/src\/Io\/IniUtil.php",
-        "React\\Http\\Io\\LengthLimitedStream": "vendor\/react\/http\/src\/Io\/LengthLimitedStream.php",
-        "React\\Http\\Io\\MiddlewareRunner": "vendor\/react\/http\/src\/Io\/MiddlewareRunner.php",
-        "React\\Http\\Io\\MultipartParser": "vendor\/react\/http\/src\/Io\/MultipartParser.php",
-        "React\\Http\\Io\\PauseBufferStream": "vendor\/react\/http\/src\/Io\/PauseBufferStream.php",
-        "React\\Http\\Io\\ReadableBodyStream": "vendor\/react\/http\/src\/Io\/ReadableBodyStream.php",
-        "React\\Http\\Io\\RequestHeaderParser": "vendor\/react\/http\/src\/Io\/RequestHeaderParser.php",
-        "React\\Http\\Io\\Sender": "vendor\/react\/http\/src\/Io\/Sender.php",
-        "React\\Http\\Io\\StreamingServer": "vendor\/react\/http\/src\/Io\/StreamingServer.php",
-        "React\\Http\\Io\\Transaction": "vendor\/react\/http\/src\/Io\/Transaction.php",
-        "React\\Http\\Io\\UploadedFile": "vendor\/react\/http\/src\/Io\/UploadedFile.php",
-        "React\\Http\\Message\\Request": "vendor\/react\/http\/src\/Message\/Request.php",
-        "React\\Http\\Message\\Response": "vendor\/react\/http\/src\/Message\/Response.php",
-        "React\\Http\\Message\\ServerRequest": "vendor\/react\/http\/src\/Message\/ServerRequest.php",
-        "React\\Http\\Message\\Uri": "vendor\/react\/http\/src\/Message\/Uri.php",
-        "React\\Http\\Middleware\\LimitConcurrentRequestsMiddleware": "vendor\/react\/http\/src\/Middleware\/LimitConcurrentRequestsMiddleware.php",
-        "React\\Http\\Middleware\\RequestBodyBufferMiddleware": "vendor\/react\/http\/src\/Middleware\/RequestBodyBufferMiddleware.php",
-        "React\\Http\\Middleware\\RequestBodyParserMiddleware": "vendor\/react\/http\/src\/Middleware\/RequestBodyParserMiddleware.php",
-        "React\\Http\\Middleware\\StreamingRequestMiddleware": "vendor\/react\/http\/src\/Middleware\/StreamingRequestMiddleware.php",
-        "React\\Http\\Server": "vendor\/react\/http\/src\/Server.php",
-        "React\\Socket\\Connection": "vendor\/react\/socket\/src\/Connection.php",
-        "React\\Socket\\ConnectionInterface": "vendor\/react\/socket\/src\/ConnectionInterface.php",
-        "React\\Socket\\Connector": "vendor\/react\/socket\/src\/Connector.php",
-        "React\\Socket\\ConnectorInterface": "vendor\/react\/socket\/src\/ConnectorInterface.php",
-        "React\\Socket\\DnsConnector": "vendor\/react\/socket\/src\/DnsConnector.php",
-        "React\\Socket\\FdServer": "vendor\/react\/socket\/src\/FdServer.php",
-        "React\\Socket\\FixedUriConnector": "vendor\/react\/socket\/src\/FixedUriConnector.php",
-        "React\\Socket\\HappyEyeBallsConnectionBuilder": "vendor\/react\/socket\/src\/HappyEyeBallsConnectionBuilder.php",
-        "React\\Socket\\HappyEyeBallsConnector": "vendor\/react\/socket\/src\/HappyEyeBallsConnector.php",
-        "React\\Socket\\LimitingServer": "vendor\/react\/socket\/src\/LimitingServer.php",
-        "React\\Socket\\SecureConnector": "vendor\/react\/socket\/src\/SecureConnector.php",
-        "React\\Socket\\SecureServer": "vendor\/react\/socket\/src\/SecureServer.php",
-        "React\\Socket\\Server": "vendor\/react\/socket\/src\/Server.php",
-        "React\\Socket\\ServerInterface": "vendor\/react\/socket\/src\/ServerInterface.php",
-        "React\\Socket\\SocketServer": "vendor\/react\/socket\/src\/SocketServer.php",
-        "React\\Socket\\StreamEncryption": "vendor\/react\/socket\/src\/StreamEncryption.php",
-        "React\\Socket\\TcpConnector": "vendor\/react\/socket\/src\/TcpConnector.php",
-        "React\\Socket\\TcpServer": "vendor\/react\/socket\/src\/TcpServer.php",
-        "React\\Socket\\TimeoutConnector": "vendor\/react\/socket\/src\/TimeoutConnector.php",
-        "React\\Socket\\UnixConnector": "vendor\/react\/socket\/src\/UnixConnector.php",
-        "React\\Socket\\UnixServer": "vendor\/react\/socket\/src\/UnixServer.php",
-        "WyriHaximus\\AsyncTestUtilities\\TimeOut": "vendor\/wyrihaximus\/async-test-utilities\/src\/TimeOut.php",
-        "WyriHaximus\\React\\PHPStan\\Async\\ReactAsync": "vendor\/wyrihaximus\/phpstan-react\/src\/Async\/ReactAsync.php",
-        "WyriHaximus\\React\\PHPStan\\Collectors\\CallGraphKeys": "vendor\/wyrihaximus\/phpstan-react\/src\/Collectors\/CallGraphKeys.php",
-        "WyriHaximus\\React\\PHPStan\\Config\\RulesConfig": "vendor\/wyrihaximus\/phpstan-react\/src\/Config\/RulesConfig.php",
-        "WyriHaximus\\React\\PHPStan\\EventLoop\\LoopGet": "vendor\/wyrihaximus\/phpstan-react\/src\/EventLoop\/LoopGet.php",
-        "WyriHaximus\\React\\PHPStan\\EventLoop\\LoopInterfacePropertyViolation": "vendor\/wyrihaximus\/phpstan-react\/src\/EventLoop\/LoopInterfacePropertyViolation.php",
-        "WyriHaximus\\React\\PHPStan\\EventLoop\\LoopInterfaceType": "vendor\/wyrihaximus\/phpstan-react\/src\/EventLoop\/LoopInterfaceType.php",
-        "WyriHaximus\\React\\PHPStan\\Parser\\AsyncWrappedClosureVisitor": "vendor\/wyrihaximus\/phpstan-react\/src\/Parser\/AsyncWrappedClosureVisitor.php",
-        "WyriHaximus\\React\\PHPUnit\\RunTestsInFibersTrait": "vendor\/wyrihaximus\/react-phpunit-run-tests-in-fiber\/src\/RunTestsInFibersTrait.php",
-        "WyriHaximus\\React\\PHPUnit\\TimeOut": "vendor\/wyrihaximus\/react-phpunit-run-tests-in-fiber\/src\/TimeOut.php",
-        "WyriHaximus\\React\\PHPUnit\\TimeOutInterface": "vendor\/wyrihaximus\/react-phpunit-run-tests-in-fiber\/src\/TimeOutInterface.php"
+        "React\\Async\\FiberFactory": "vendor\/react\/async\/src\/FiberFactory.php",
+        "React\\Async\\FiberInterface": "vendor\/react\/async\/src\/FiberInterface.php",
+        "React\\Async\\FiberMap": "vendor\/react\/async\/src\/FiberMap.php",
+        "React\\Async\\SimpleFiber": "vendor\/react\/async\/src\/SimpleFiber.php"
     },
     "classFilterOutcome": [],
     "collectedItems": {
         "mammatus\/open-telemetry": {
             "Mammatus\\OpenTelemetry\\Bootstrap": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\Composer\\Collector": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [
-                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoyOntzOjg6ImZpbGVOYW1lIjtzOjI2OiJzcmMvQ29tcG9zZXIvQ29sbGVjdG9yLnBocCI7czo1OiJjbGFzcyI7Tjt9"
-                ],
+                "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
+            },
+            "Mammatus\\OpenTelemetry\\Composer\\IsPackage": {
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\Composer\\Item": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\Composer\\MonkeyPatcher": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [
-                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoyOntzOjg6ImZpbGVOYW1lIjtzOjMwOiJzcmMvQ29tcG9zZXIvTW9ua2V5UGF0Y2hlci5waHAiO3M6NToiY2xhc3MiO047fQ=="
-                ],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\Composer\\Plugin": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\Composer\\ProjectRoot": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
+                "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
+            },
+            "Mammatus\\OpenTelemetry\\Composer\\WithSpanItem": {
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\Composer\\WithSpanRegisterer": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\Fiber\\Factory": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [
-                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoyOntzOjg6ImZpbGVOYW1lIjtzOjIxOiJzcmMvRmliZXIvRmFjdG9yeS5waHAiO3M6NToiY2xhc3MiO047fQ=="
-                ],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\Fiber\\Observer": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [
-                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoyOntzOjg6ImZpbGVOYW1lIjtzOjIyOiJzcmMvRmliZXIvT2JzZXJ2ZXIucGhwIjtzOjU6ImNsYXNzIjtOO30="
-                ],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\Otlp": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\OtlpHttpTransportFactory": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [
-                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoyOntzOjg6ImZpbGVOYW1lIjtzOjMyOiJzcmMvT3RscEh0dHBUcmFuc3BvcnRGYWN0b3J5LnBocCI7czo1OiJjbGFzcyI7Tjt9"
-                ],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\PsrStreamFactory": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [
-                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoyOntzOjg6ImZpbGVOYW1lIjtzOjI0OiJzcmMvUHNyU3RyZWFtRmFjdG9yeS5waHAiO3M6NToiY2xhc3MiO047fQ=="
-                ],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\PsrTransport": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [
-                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoyOntzOjg6ImZpbGVOYW1lIjtzOjIwOiJzcmMvUHNyVHJhbnNwb3J0LnBocCI7czo1OiJjbGFzcyI7Tjt9"
-                ],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\StreamTransport": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\StreamTransportFactory": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "Mammatus\\OpenTelemetry\\WithSpan\\Hooks": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "OpenTelemetry\\Contrib\\Instrumentation\\Psr14\\Psr14Instrumentation": {
@@ -628,11 +493,9 @@
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "OpenTelemetry\\Contrib\\Instrumentation\\ReactPHP\\HeadersPropagator": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "OpenTelemetry\\Contrib\\Instrumentation\\ReactPHP\\ReactPHPInstrumentation": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": [],
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "OpenTelemetry\\Contrib\\Logs\\Monolog\\ConfigEnv\\HandlerEnvLoader": {
@@ -921,6 +784,9 @@
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "OpenTelemetry\\SDK\\Common\\Util\\ComposerHandler": {
+                "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
+            },
+            "OpenTelemetry\\SDK\\Common\\Util\\LogsToLoggerTrait": {
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
             "OpenTelemetry\\SDK\\Common\\Util\\ShutdownHandler": {
@@ -1778,363 +1644,29 @@
             "ReactInspector\\Socket\\SocketInstrumentation": {
                 "Mammatus\\OpenTelemetry\\Composer\\WithSpanCollector": []
             },
-            "React\\Dns\\Config\\Config": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Config\\HostsFile": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Model\\Message": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Model\\Record": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Protocol\\BinaryDumper": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Protocol\\Parser": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Query\\CachingExecutor": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Query\\CoopExecutor": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Query\\ExecutorInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Query\\FallbackExecutor": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Query\\HostsFileExecutor": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Query\\Query": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Query\\RetryExecutor": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Query\\SelectiveTransportExecutor": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Query\\TcpTransportExecutor": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Query\\TimeoutExecutor": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Query\\UdpTransportExecutor": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Resolver\\Factory": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Resolver\\Resolver": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Dns\\Resolver\\ResolverInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\AdapterInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Eio\\Adapter": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Eio\\Directory": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Eio\\EventStream": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Eio\\File": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Eio\\NotExist": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Eio\\Poll": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Eio\\StatTrait": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Factory": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Fallback\\Adapter": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Fallback\\Directory": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Fallback\\File": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Fallback\\NotExist": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Fallback\\StatTrait": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\FlagResolver": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\FlagResolverInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\ModeTypeDetector": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Node\\DirectoryInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Node\\FileInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Node\\NodeInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Node\\NotExistInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\PollInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Stat": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\TypeDetectorInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Uv\\Adapter": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Uv\\Directory": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Uv\\File": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Uv\\NotExist": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Uv\\Poll": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Filesystem\\Uv\\StatTrait": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Browser": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Client\\Client": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\HttpServer": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\AbstractMessage": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\AbstractRequest": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\BufferedBody": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\ChunkedDecoder": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\ChunkedEncoder": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\ClientConnectionManager": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\ClientRequestState": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\ClientRequestStream": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\Clock": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\CloseProtectionStream": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\EmptyBodyStream": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\HttpBodyStream": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\IniUtil": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\LengthLimitedStream": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\MiddlewareRunner": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\MultipartParser": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\PauseBufferStream": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\ReadableBodyStream": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\RequestHeaderParser": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\Sender": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\StreamingServer": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\Transaction": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Io\\UploadedFile": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Message\\Request": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Message\\Response": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Message\\ServerRequest": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Message\\Uri": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Middleware\\LimitConcurrentRequestsMiddleware": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Middleware\\RequestBodyBufferMiddleware": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Middleware\\RequestBodyParserMiddleware": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Middleware\\StreamingRequestMiddleware": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Http\\Server": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\Connection": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\ConnectionInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\Connector": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\ConnectorInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\DnsConnector": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\FdServer": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\FixedUriConnector": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\HappyEyeBallsConnectionBuilder": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\HappyEyeBallsConnector": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\LimitingServer": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\SecureConnector": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\SecureServer": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\Server": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\ServerInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\SocketServer": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\StreamEncryption": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\TcpConnector": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\TcpServer": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\TimeoutConnector": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\UnixConnector": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "React\\Socket\\UnixServer": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "WyriHaximus\\AsyncTestUtilities\\TimeOut": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "WyriHaximus\\React\\PHPStan\\Async\\ReactAsync": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "WyriHaximus\\React\\PHPStan\\Collectors\\CallGraphKeys": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "WyriHaximus\\React\\PHPStan\\Config\\RulesConfig": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "WyriHaximus\\React\\PHPStan\\EventLoop\\LoopGet": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "WyriHaximus\\React\\PHPStan\\EventLoop\\LoopInterfacePropertyViolation": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "WyriHaximus\\React\\PHPStan\\EventLoop\\LoopInterfaceType": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "WyriHaximus\\React\\PHPStan\\Parser\\AsyncWrappedClosureVisitor": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
-            },
-            "WyriHaximus\\React\\PHPUnit\\RunTestsInFibersTrait": {
+            "React\\Async\\FiberFactory": {
                 "Mammatus\\OpenTelemetry\\Composer\\Collector": [
-                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoyOntzOjg6ImZpbGVOYW1lIjtzOjgxOiJ2ZW5kb3Ivd3lyaWhheGltdXMvcmVhY3QtcGhwdW5pdC1ydW4tdGVzdHMtaW4tZmliZXIvc3JjL1J1blRlc3RzSW5GaWJlcnNUcmFpdC5waHAiO3M6NToiY2xhc3MiO047fQ=="
+                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoxOntzOjQ6InBhdGgiO3M6MzY6InZlbmRvci9yZWFjdC9hc3luYy9zcmMvZnVuY3Rpb25zLnBocCI7fQ=="
                 ]
             },
-            "WyriHaximus\\React\\PHPUnit\\TimeOut": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
+            "React\\Async\\FiberInterface": {
+                "Mammatus\\OpenTelemetry\\Composer\\Collector": [
+                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoxOntzOjQ6InBhdGgiO3M6MzY6InZlbmRvci9yZWFjdC9hc3luYy9zcmMvZnVuY3Rpb25zLnBocCI7fQ=="
+                ]
             },
-            "WyriHaximus\\React\\PHPUnit\\TimeOutInterface": {
-                "Mammatus\\OpenTelemetry\\Composer\\Collector": []
+            "React\\Async\\FiberMap": {
+                "Mammatus\\OpenTelemetry\\Composer\\Collector": [
+                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoxOntzOjQ6InBhdGgiO3M6MzY6InZlbmRvci9yZWFjdC9hc3luYy9zcmMvZnVuY3Rpb25zLnBocCI7fQ=="
+                ]
+            },
+            "React\\Async\\SimpleFiber": {
+                "Mammatus\\OpenTelemetry\\Composer\\Collector": [
+                    "TzozNjoiTWFtbWF0dXNcT3BlblRlbGVtZXRyeVxDb21wb3NlclxJdGVtIjoxOntzOjQ6InBhdGgiO3M6MzY6InZlbmRvci9yZWFjdC9hc3luYy9zcmMvZnVuY3Rpb25zLnBocCI7fQ=="
+                ]
             }
         }
     },
     "failedReflections": [
-        "Psr\\Http\\Client\\ClientInterface@anonymous\u0000\/home\/wyrihaximus\/Projects\/MammatusPHP\/open-telemetry\/src\/OtlpHttpTransportFactory.php(49)",
         "Mammatus\\OpenTelemetry\\Composer\\CodeGenerator",
         "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SemanticConventionSuppressionStrategy\\SemanticConventionSuppressionContextKey",
         "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SpanKindSuppressionStrategy\\SpanKindSuppressionContextKey",
@@ -2142,67 +1674,51 @@
         "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilder",
         "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesInterface",
         "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilderInterface",
-        "OpenTelemetry\\SDK\\Common\\Attribute\\Attributes",
-        "React\\Dns\\Query\\TimeoutException",
-        "React\\Dns\\Query\\CancellationException",
-        "React\\Dns\\RecordNotFoundException",
-        "React\\Dns\\BadServerException",
-        "React\\Filesystem\\NodeNotFound",
-        "React\\Http\\Message\\ResponseException",
-        "WyriHaximus\\AsyncTestUtilities\\AsyncTestCase",
-        "WyriHaximus\\React\\PHPStan\\Rules\\DoNotDeclareLoopInterfaceTraitPropertyRule",
-        "WyriHaximus\\React\\PHPStan\\Rules\\WrapAwaitingClosuresInAsyncRule",
-        "WyriHaximus\\React\\PHPStan\\Rules\\DoNotUseLoopInstancesRule",
-        "WyriHaximus\\React\\PHPStan\\Rules\\WrapClosuresReachingAwaitInAsyncRule",
-        "WyriHaximus\\React\\PHPStan\\Rules\\UseNonBlockingImplementationsRule",
-        "WyriHaximus\\React\\PHPStan\\Rules\\DoNotDeclarePromotedLoopInterfacePropertyRule",
-        "WyriHaximus\\React\\PHPStan\\Rules\\DoNotPassLoopInterfaceRule",
-        "WyriHaximus\\React\\PHPStan\\Rules\\DoNotDeclareLoopInterfacePropertyRule",
-        "WyriHaximus\\React\\PHPStan\\Rules\\UseLoopStaticProxiesRule",
-        "WyriHaximus\\React\\PHPStan\\Collectors\\AsyncCallGraphCollector",
-        "WyriHaximus\\React\\PHPUnit\\TimedOut"
+        "OpenTelemetry\\SDK\\Common\\Attribute\\Attributes"
     ],
     "fileHashes": {
         "src\/Bootstrap.php": "e81d926d0cc6fe8c71354f9aeb89ffa2",
-        "src\/Composer\/Collector.php": "b813f0e379bcdb694d50504989bb4cc8",
-        "src\/Composer\/Item.php": "9632db9f0f1a6e159739761ae4464766",
-        "src\/Composer\/MonkeyPatcher.php": "e56b2b7e5a073f734fec9cf2418b39b0",
-        "src\/Composer\/Plugin.php": "ae341b1d95b9cbb49c4731338a635cf6",
+        "src\/Composer\/Collector.php": "0cfa18201cc52827599f8ac39bc00b41",
+        "src\/Composer\/IsPackage.php": "f7a43d04cc98fa0e54de8fa5fc804fdb",
+        "src\/Composer\/Item.php": "586a774f0ddebfb905cd14f5c1002e8a",
+        "src\/Composer\/MonkeyPatcher.php": "5c90ff4bd11add6b3c4ab9027c0e26ac",
+        "src\/Composer\/Plugin.php": "f41317378bbd8b79439f065e8f552f16",
         "src\/Composer\/ProjectRoot.php": "d63d4343c784f27412eadbd1f2728631",
-        "src\/Composer\/WithSpanCollector.php": "3be1bf84516cb68e2158648343f942f4",
-        "src\/Composer\/WithSpanRegisterer.php": "791de37e3507901f4e90ff372731789e",
-        "src\/Fiber\/Factory.php": "4c6e104bf1f75d42db1b6f8fa52b44d5",
-        "src\/Fiber\/Observer.php": "229d79c9090f100cb17d2cfbee4ed1f3",
-        "src\/Otlp.php": "c24e479a61b37b2749828b53d570f5a6",
+        "src\/Composer\/WithSpanCollector.php": "a183823384bd060d998611b9f49ceaaa",
+        "src\/Composer\/WithSpanItem.php": "ad8f542646722183cbb69130238cda1d",
+        "src\/Composer\/WithSpanRegisterer.php": "54619c086694a5cccb9dc98e87ced6ec",
+        "src\/Fiber\/Factory.php": "2321c9305e034319749bcc7d39748072",
+        "src\/Fiber\/Observer.php": "9b8ccb7453a5bb5e5e532a9b1b0efb09",
+        "src\/Otlp.php": "b634f35e705b7c4907f835af26195e83",
         "src\/OtlpHttpTransportFactory.php": "14bcbc92e1395c6ffa164ca863f7ba4c",
         "src\/PsrStreamFactory.php": "ace7a4d54286ced631b12233580c078d",
-        "src\/PsrTransport.php": "9613977cc7fe51e57d422847303e3f95",
-        "src\/StreamTransport.php": "ba310c042e45fe1d34df87ba0297c056",
+        "src\/PsrTransport.php": "8fd82ccc271ed6a62ffcc6126234b593",
+        "src\/StreamTransport.php": "7e6a1e435326623838871463dbaf43a2",
         "src\/StreamTransportFactory.php": "dfb50e67a2edda5028104413d8fc4bba",
-        "src\/WithSpan\/Hooks.php": "3b73ed25ea6950248a47b7da23a3d8aa",
+        "src\/WithSpan\/Hooks.php": "a3abec4c4f00fb43c69564b6e51fb858",
         "vendor\/open-telemetry\/exporter-otlp\/.\/AttributesConverter.php": "e69feffaa258dda1b9401cd7cc22e6e1",
         "vendor\/open-telemetry\/exporter-otlp\/.\/ContentTypes.php": "dcc63cfe1593c325780ef2a4e68444c6",
         "vendor\/open-telemetry\/exporter-otlp\/.\/HttpEndpointResolver.php": "9768a185d65d71c8e5a3a86302a60df4",
         "vendor\/open-telemetry\/exporter-otlp\/.\/HttpEndpointResolverInterface.php": "320b8de209b840d42be91f02ef8caa7f",
         "vendor\/open-telemetry\/exporter-otlp\/.\/LogsConverter.php": "0f658137f8bc663c24074564844a437a",
-        "vendor\/open-telemetry\/exporter-otlp\/.\/LogsExporter.php": "0f96a7c1c29acc428aaf08adcabafe48",
-        "vendor\/open-telemetry\/exporter-otlp\/.\/LogsExporterFactory.php": "bb34a466369647ebb657d2b9515bf92b",
+        "vendor\/open-telemetry\/exporter-otlp\/.\/LogsExporter.php": "5dd610b4477f36c737c77ec388f06877",
+        "vendor\/open-telemetry\/exporter-otlp\/.\/LogsExporterFactory.php": "a1df051d122185c3e05e52e19694d31c",
         "vendor\/open-telemetry\/exporter-otlp\/.\/MetricConverter.php": "551ee3536956901c0f52b090973e9b9f",
-        "vendor\/open-telemetry\/exporter-otlp\/.\/MetricExporter.php": "8d713b40365fd0dbe2179c069c547c6a",
-        "vendor\/open-telemetry\/exporter-otlp\/.\/MetricExporterFactory.php": "b1ca426cdd7517912bff4001462a8b5c",
+        "vendor\/open-telemetry\/exporter-otlp\/.\/MetricExporter.php": "7ecbe04eadeaed34ee61235e1756e455",
+        "vendor\/open-telemetry\/exporter-otlp\/.\/MetricExporterFactory.php": "14187b025438faa05b7bde8fe1877d41",
         "vendor\/open-telemetry\/exporter-otlp\/.\/OtlpHttpTransportFactory.php": "0d8cee3cde14d4353e37fb0392697d8a",
         "vendor\/open-telemetry\/exporter-otlp\/.\/OtlpUtil.php": "d464875cab3396dbf46e6eaa75a77bce",
         "vendor\/open-telemetry\/exporter-otlp\/.\/ProtobufSerializer.php": "0c5c02f2bf73cac5f8d217f078c2922c",
         "vendor\/open-telemetry\/exporter-otlp\/.\/Protocols.php": "b8adf61624c68d7d95f9e3f316be237d",
         "vendor\/open-telemetry\/exporter-otlp\/.\/Registrar.php": "037d05adf1b42b49a81794f6323a9756",
         "vendor\/open-telemetry\/exporter-otlp\/.\/SpanConverter.php": "639f68bb8c389ec75ad0eab4172fe38a",
-        "vendor\/open-telemetry\/exporter-otlp\/.\/SpanExporter.php": "8093b2647efdd7a52c02771c2e7cf287",
-        "vendor\/open-telemetry\/exporter-otlp\/.\/SpanExporterFactory.php": "ebbea69d79489e3971538607e64403ce",
+        "vendor\/open-telemetry\/exporter-otlp\/.\/SpanExporter.php": "a665cf420a573cfb8ad330041504f795",
+        "vendor\/open-telemetry\/exporter-otlp\/.\/SpanExporterFactory.php": "b5014b9cb0f290d97c8f0be4c41c12d1",
         "vendor\/open-telemetry\/exporter-otlp\/.\/StdoutLogsExporterFactory.php": "a0bcd53281f4109c8eef2adad1ef800d",
         "vendor\/open-telemetry\/exporter-otlp\/.\/StdoutMetricExporterFactory.php": "95a9c5ed4923dd29aa4422a3d80dffc0",
         "vendor\/open-telemetry\/exporter-otlp\/.\/StdoutSpanExporterFactory.php": "db6328a4d57b0de8afd2bf08e778b3ce",
         "vendor\/open-telemetry\/opentelemetry-auto-psr14\/src\/Psr14Instrumentation.php": "005d23444f0768b7e14e0975a8f6842b",
-        "vendor\/open-telemetry\/opentelemetry-auto-psr15\/src\/Psr15Instrumentation.php": "9ba57c4baa7e5885f81626e7a1184f19",
+        "vendor\/open-telemetry\/opentelemetry-auto-psr15\/src\/Psr15Instrumentation.php": "e0e4503aeaee2419ccdb6ec6d1098916",
         "vendor\/open-telemetry\/opentelemetry-auto-psr16\/src\/Psr16Instrumentation.php": "e32ce4307ad2eed7e6510228ab689a04",
         "vendor\/open-telemetry\/opentelemetry-auto-psr18\/src\/HeadersPropagator.php": "b739608ac5cee0192d80bbe807d2e9ed",
         "vendor\/open-telemetry\/opentelemetry-auto-psr18\/src\/Psr18Instrumentation.php": "ea299de6ef8ff1cc0ab7ba6c02be8baf",
@@ -2222,10 +1738,10 @@
         "vendor\/open-telemetry\/sdk\/.\/Common\/Attribute\/AttributesFactory.php": "da13eac8e5b4f2fc88002ee815b0fd1a",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Attribute\/AttributesFactoryInterface.php": "4e19c9e86ecf94f6c7f9dd9f7d41179a",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Attribute\/LogRecordAttributeValidator.php": "17c167aeb4107aea5945869cb8fe00b3",
-        "vendor\/open-telemetry\/sdk\/.\/Common\/Configuration\/Configuration.php": "b130205644346fcc48dd3dfe5128a85e",
+        "vendor\/open-telemetry\/sdk\/.\/Common\/Configuration\/Configuration.php": "cc8ebd1d202638e863a5da01bf318766",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Configuration\/Defaults.php": "d1ab948ad2ef46838d77fb65cbf09c16",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Configuration\/EnvComponentLoaderRegistry.php": "d0c98d89987f7484219f3ca93abbdc59",
-        "vendor\/open-telemetry\/sdk\/.\/Common\/Configuration\/EnvResolver.php": "b218071278acac599145b88a9960edd5",
+        "vendor\/open-telemetry\/sdk\/.\/Common\/Configuration\/EnvResolver.php": "de4aa42d6b6c6f4e34e1d67b088e861c",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Configuration\/KnownValues.php": "9d2fb08496be59c05cc596929cb00c08",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Configuration\/Parser\/BooleanParser.php": "27254150f04e263c3f066a28d79b1a10",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Configuration\/Parser\/ListParser.php": "ffdefd8c5c7d299e65a09126f36d6c1b",
@@ -2246,8 +1762,8 @@
         "vendor\/open-telemetry\/sdk\/.\/Common\/Distribution\/DistributionRegistry.php": "f895249784a11f0ee94d7577b3ad3a67",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Distribution\/SdkDistribution.php": "63b701e3311b8f9a0e6db64264207b41",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Exception\/StackTraceFormatter.php": "27c280ec84377323103f800813c2ae6e",
-        "vendor\/open-telemetry\/sdk\/.\/Common\/Export\/Http\/PsrTransport.php": "3d18fdd4cbacf64e829255264c9a2073",
-        "vendor\/open-telemetry\/sdk\/.\/Common\/Export\/Http\/PsrTransportFactory.php": "f95e05ea1fcc2f521077574f445ebd9e",
+        "vendor\/open-telemetry\/sdk\/.\/Common\/Export\/Http\/PsrTransport.php": "b55380c7b0db30f24089a9a6fe6d6566",
+        "vendor\/open-telemetry\/sdk\/.\/Common\/Export\/Http\/PsrTransportFactory.php": "a83ab9173bf80a1cf9cdf7f5dfbf3ac6",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Export\/Http\/PsrUtils.php": "c08bffed924aead498ffb6e603187d05",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Export\/InMemoryStorageManager.php": "4cb17fd9f247184ffb683f764397d4e8",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Export\/Stream\/StreamTransport.php": "75f23fc121294845a1121135dfb61b7f",
@@ -2284,6 +1800,7 @@
         "vendor\/open-telemetry\/sdk\/.\/Common\/Time\/ClockInterface.php": "724b77d5fb4c34b4a9d4662a3270e989",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/ClassConstantAccessor.php": "11b84a5d0697f54adcd4075bdf372acc",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/ComposerHandler.php": "ecb74df3df57f27adcfae0b4f14bca20",
+        "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/LogsToLoggerTrait.php": "3e9b837ad802ab79449d587668478888",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/ShutdownHandler.php": "6a25527970e1643922b6e6cb1153b304",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/WildcardListMatcher.php": "4602615dbd2f54ec7999241df5edf88a",
         "vendor\/open-telemetry\/sdk\/.\/Common\/Util\/WildcardMatcher.php": "f8954b07d76b22f7fc1b37e92ea9a406",
@@ -2305,7 +1822,7 @@
         "vendor\/open-telemetry\/sdk\/.\/Logs\/LogRecordExporterFactoryInterface.php": "0f4603e75fcde0072505f89a0419b4b3",
         "vendor\/open-telemetry\/sdk\/.\/Logs\/LogRecordExporterInterface.php": "0241401cd1dffd12c492b1c5516ed264",
         "vendor\/open-telemetry\/sdk\/.\/Logs\/LogRecordLimits.php": "8f8ed638726726e75620673b18438dd1",
-        "vendor\/open-telemetry\/sdk\/.\/Logs\/LogRecordLimitsBuilder.php": "ebffc63ed4fe4f7fedcfb9079fc954cb",
+        "vendor\/open-telemetry\/sdk\/.\/Logs\/LogRecordLimitsBuilder.php": "102d47687d2fddb4f4b7c4d000739fb2",
         "vendor\/open-telemetry\/sdk\/.\/Logs\/LogRecordProcessorFactory.php": "7e43fc89836d35080f5f46d69336d7b1",
         "vendor\/open-telemetry\/sdk\/.\/Logs\/LogRecordProcessorInterface.php": "abb817a5ded38ca6c583f882cd1d1453",
         "vendor\/open-telemetry\/sdk\/.\/Logs\/Logger.php": "344b78efb696c645d3a0471b8c454a5c",
@@ -2367,14 +1884,14 @@
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/Instrument.php": "346d31a1789b27690548f75dd46a5338",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/InstrumentHandle.php": "5eb065745f5faefdff7261ecd4e9db1c",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/InstrumentType.php": "9283b2264f40b7ca8cbc6d05c00f5f7f",
-        "vendor\/open-telemetry\/sdk\/.\/Metrics\/Meter.php": "d7221f8a3ebdc5dc80f1d5e16979a905",
+        "vendor\/open-telemetry\/sdk\/.\/Metrics\/Meter.php": "8bbcecbd11f0ac33a074e6c519fac5fb",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MeterConfig.php": "18387b151d31db525935a6b9e46269d3",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MeterInstruments.php": "e41638bcf3294c9978b4bc5a892eba5f",
-        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MeterProvider.php": "e7c11e04f5bf93f9acc106fba25b62d5",
-        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MeterProviderBuilder.php": "02da1076a2595434e71049dc74961b82",
+        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MeterProvider.php": "ccebfb9f64075bed6585fb157fd3670c",
+        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MeterProviderBuilder.php": "10f5f35ef8679622e58f2dd809ae1eae",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MeterProviderFactory.php": "dd4834d1ebd4df6860f0791345630957",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MeterProviderInterface.php": "102dd6db37cb01fc8400825985838f48",
-        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricExporter\/ConsoleMetricExporter.php": "4c163b9cea90c9d4d6b1e9c6b3c815bf",
+        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricExporter\/ConsoleMetricExporter.php": "2f65f5bf824b02d5919dd4da8e41f47d",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricExporter\/ConsoleMetricExporterFactory.php": "91f5c5aea233268d7944bf8017fabe92",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricExporter\/InMemoryExporter.php": "c5a8bb63f24b75794d1c4c4c3f780e78",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricExporter\/InMemoryExporterFactory.php": "3525c158749417d25ab8912edc0a2894",
@@ -2382,18 +1899,18 @@
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricExporter\/NoopMetricExporterFactory.php": "302b933be818159a84b3505ed6c6971e",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricExporterFactoryInterface.php": "b54a090841f5965ffc0144dd59f5d6d6",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricExporterInterface.php": "7e495ac12f2786aad0a0a73126e88f23",
-        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricFactory\/StreamFactory.php": "f48cf028580bc8d6746fe6fa99951a25",
+        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricFactory\/StreamFactory.php": "729e11632f3330123afae1b67fb53cce",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricFactory\/StreamMetricSource.php": "68a5f80109630c95291abeb0ea8c2f5e",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricFactory\/StreamMetricSourceProvider.php": "6e69c2cf15f3f726b3d703bd2a2b7f82",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricFactoryInterface.php": "3be7f254ed1a7129dac774491ff12c8f",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricMetadataInterface.php": "ee91989008812a4e550238a0bfc2d2f1",
-        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricReader\/ExportingReader.php": "5a6398e4415903f4119fbd6a84cebce3",
+        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricReader\/ExportingReader.php": "58e045eb314f4a06ae51eee9e3357fe6",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricReaderInterface.php": "46913bd3e6957c8f8b87d5b0a79489c5",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricRegistration\/MultiRegistryRegistration.php": "809a37d7476f9289c3996d7e95da4c8f",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricRegistration\/RegistryRegistration.php": "c352277b2bf7131c555498a3682a7b4b",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricRegistrationInterface.php": "0e016b897ece483dce668cf040d5ed9b",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricRegistry\/MetricCollectorInterface.php": "8d3f68b9fef01826c52a39464a77cdb5",
-        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricRegistry\/MetricRegistry.php": "2d712771dc4821f844b5b29cc7792628",
+        "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricRegistry\/MetricRegistry.php": "32ce863098fe3472d480edbdb9123e92",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricRegistry\/MetricRegistryInterface.php": "7009bbf2018f5678cd52289c57c430af",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricRegistry\/MetricWriterInterface.php": "d8d0cfe12119954d11127fbe134b0515",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/MetricRegistry\/MultiObserver.php": "a984fc08dd2f019f189094a32e0474bb",
@@ -2431,7 +1948,7 @@
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/Stream\/MetricAggregatorInterface.php": "2cda933ce1e2af312f9d0ddb349abcb2",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/Stream\/MetricCollectorInterface.php": "afcaa83641a384decb0e5d9cf26f3489",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/Stream\/MetricStreamInterface.php": "9a4b463ab48b9b7e4bc704844bbc548e",
-        "vendor\/open-telemetry\/sdk\/.\/Metrics\/Stream\/SynchronousMetricStream.php": "6d999392d08fd2a9d32bc20b305aa95f",
+        "vendor\/open-telemetry\/sdk\/.\/Metrics\/Stream\/SynchronousMetricStream.php": "d04b59246f016034cef9b634f5344205",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/Stream\/WritableMetricStreamInterface.php": "4d68b9d54b57ca0fc3ccd9d135fbc42e",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/SynchronousInstrumentTrait.php": "edd8ee271c661eb09d23f430c0eb7bfb",
         "vendor\/open-telemetry\/sdk\/.\/Metrics\/TemporalityPreference.php": "0674277b1314128c70c78a2868007e68",
@@ -2517,12 +2034,12 @@
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SamplerFactory.php": "ffab259e3b4fe16f8d6c401a82367027",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SamplerInterface.php": "6740b57282c4f65b9e799290d461d69b",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SamplingResult.php": "6cd5e697070a890f944b0ab76b483ad2",
-        "vendor\/open-telemetry\/sdk\/.\/Trace\/Span.php": "0b613656f2c5d637c811821d4ef49bc2",
-        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanBuilder.php": "f1264a350bdd35c39ea3e809716e28f3",
+        "vendor\/open-telemetry\/sdk\/.\/Trace\/Span.php": "0e58b27ba295aa2dfbbbaf9ad4624774",
+        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanBuilder.php": "4d33841779133f92a119b0b20bb860ed",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanConverterInterface.php": "695ee35724a01ead3d22aaead0789432",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanDataInterface.php": "e11e60c8ff786de495b52ffb17e8b61e",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanExporter\/AbstractDecorator.php": "a2dd30e57cf8e09b0abc4dcb30c97bec",
-        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanExporter\/ConsoleSpanExporter.php": "bad9afff647393d6c736b351bf90a1a6",
+        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanExporter\/ConsoleSpanExporter.php": "76e36218b88867c1e7f1f0b526638c73",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanExporter\/ConsoleSpanExporterFactory.php": "973112c571cc8ebe5d5b8b8b9024e0e1",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanExporter\/FriendlySpanConverter.php": "eaec80f95b00f16e3409fbd06675765f",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanExporter\/InMemoryExporter.php": "74ccf69a153e79df94d6d6bbf995f534",
@@ -2533,12 +2050,12 @@
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanExporter\/SpanExporterFactoryInterface.php": "f7c6cd16da8dca261390bdd9b97cbeb1",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanExporterInterface.php": "7653ee69b675956da57610f2614739fe",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanLimits.php": "bdec5c617138b6e6b5477c476bc48916",
-        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanLimitsBuilder.php": "916b9ed0e35ca9749b1fdce634cb08d0",
-        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanProcessor\/BatchSpanProcessor.php": "46ad1e5812b533eef152975e90eac306",
-        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanProcessor\/BatchSpanProcessorBuilder.php": "e9c0d61b569e3000552bad2285ee37ae",
+        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanLimitsBuilder.php": "175d9237631cd57d31a9902c7d8083aa",
+        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanProcessor\/BatchSpanProcessor.php": "4ecc18866c51462a6290e7aa3e8cccb2",
+        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanProcessor\/BatchSpanProcessorBuilder.php": "ed6b930ad55d3c004583f815508d97cc",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanProcessor\/MultiSpanProcessor.php": "40655d06924ac984e9729d4d843ad195",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanProcessor\/NoopSpanProcessor.php": "2c7c1a4c880baa6866ad66208f8f43d1",
-        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanProcessor\/SimpleSpanProcessor.php": "6ac4c841ff4f60a2fab8214db3c34f18",
+        "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanProcessor\/SimpleSpanProcessor.php": "f966aedb77fbe1f5d20029d82ab425ed",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanProcessorFactory.php": "087392fe5ed91ee9ba600ec95fcc1a53",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanProcessorInterface.php": "469b5a82b852762de20751c007870d2b",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/SpanSuppression\/NoopSuppressionStrategy\/NoopSuppression.php": "7ba1b747230fca243d73972ae4d7c040",
@@ -2559,133 +2076,20 @@
         "vendor\/open-telemetry\/sdk\/.\/Trace\/StatusDataInterface.php": "284fe74488536bc5d664fe410efb30ec",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/Tracer.php": "adf1b2ee2e06dfccdb44e5df0f5a6590",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/TracerConfig.php": "04b9f2ddea4da46c4b206ddf4195cdef",
-        "vendor\/open-telemetry\/sdk\/.\/Trace\/TracerProvider.php": "6a4831714e0a3b176f5c90a5a836a211",
-        "vendor\/open-telemetry\/sdk\/.\/Trace\/TracerProviderBuilder.php": "68640a95e7b103e581a24a601f20cb50",
+        "vendor\/open-telemetry\/sdk\/.\/Trace\/TracerProvider.php": "b11b8081b6046181243bc0848bf6d56d",
+        "vendor\/open-telemetry\/sdk\/.\/Trace\/TracerProviderBuilder.php": "cef1e289d2c7f48088bc900bb64cc4bf",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/TracerProviderFactory.php": "3873aa0d9b55b20566f74bcf3ff3e4b9",
         "vendor\/open-telemetry\/sdk\/.\/Trace\/TracerProviderInterface.php": "f80d90e24f58863dc07856be3cb94d63",
-        "vendor\/open-telemetry\/sdk\/.\/Trace\/TracerSharedState.php": "7944f0738f47945b0eefe0fa0395f93c",
+        "vendor\/open-telemetry\/sdk\/.\/Trace\/TracerSharedState.php": "29d0686d5f22cdc5b8cdfe98dfc926e9",
         "vendor\/react-inspector\/cache\/src\/ReactCacheInstrumentation.php": "2425c1116adf1d32cdb3968b4f906f67",
         "vendor\/react-inspector\/dns\/src\/DNSInstrumentation.php": "f25079750acad116e41ce6c2526a0c00",
         "vendor\/react-inspector\/filesystem\/src\/FilesystemInstrumentation.php": "d48d8116339352a0853a16c22bfab29a",
         "vendor\/react-inspector\/socket\/src\/ContextAwareConnection.php": "6d1daa8ff931e5503525d44ec76a618c",
         "vendor\/react-inspector\/socket\/src\/SocketInstrumentation.php": "2d6dd981c2521364b1ad91a1eddb48eb",
-        "vendor\/react\/dns\/src\/Config\/Config.php": "0ed3c4aec08bcef5aa3d11d48b5758ac",
-        "vendor\/react\/dns\/src\/Config\/HostsFile.php": "669ae6c127cfe5ea5a34d58b7361cd45",
-        "vendor\/react\/dns\/src\/Model\/Message.php": "394d00f60ffa9db8d5562b7a80db01ec",
-        "vendor\/react\/dns\/src\/Model\/Record.php": "514ee64fe6868f59f3083148421fb6cf",
-        "vendor\/react\/dns\/src\/Protocol\/BinaryDumper.php": "8ab1e090c43e62c7880789824c7557c5",
-        "vendor\/react\/dns\/src\/Protocol\/Parser.php": "50d5bcf28fc4a9106c096ee55923ba4e",
-        "vendor\/react\/dns\/src\/Query\/CachingExecutor.php": "e762b9bdf88b8420b6939f1effebef9e",
-        "vendor\/react\/dns\/src\/Query\/CoopExecutor.php": "27502422453d7aa6419646e768e5f99d",
-        "vendor\/react\/dns\/src\/Query\/ExecutorInterface.php": "9234e0e1ceb67aff753036c6e0534997",
-        "vendor\/react\/dns\/src\/Query\/FallbackExecutor.php": "5b28ba9cf2f678a8d06134215463b5d1",
-        "vendor\/react\/dns\/src\/Query\/HostsFileExecutor.php": "f359497006beab418982b1abb184d577",
-        "vendor\/react\/dns\/src\/Query\/Query.php": "13c28dfb2b8ccb4e9e18ea996648a7f1",
-        "vendor\/react\/dns\/src\/Query\/RetryExecutor.php": "60926f05d456177015aa3edcb5d53128",
-        "vendor\/react\/dns\/src\/Query\/SelectiveTransportExecutor.php": "09d6f5df5530332aa3fea91a8ae65edc",
-        "vendor\/react\/dns\/src\/Query\/TcpTransportExecutor.php": "1ff149ad5f46ec0368350d2507704042",
-        "vendor\/react\/dns\/src\/Query\/TimeoutExecutor.php": "e6d4e03c0464433b9a808963486b5081",
-        "vendor\/react\/dns\/src\/Query\/UdpTransportExecutor.php": "e01007a54d2487fa1e649d08f844db5b",
-        "vendor\/react\/dns\/src\/Resolver\/Factory.php": "7b59cf234437af7ab00843eb8b5851b1",
-        "vendor\/react\/dns\/src\/Resolver\/Resolver.php": "5ea410992467744cf2c016230f633673",
-        "vendor\/react\/dns\/src\/Resolver\/ResolverInterface.php": "d99df2956146fe6805d6f4905500fb9e",
-        "vendor\/react\/filesystem\/src\/AdapterInterface.php": "fa3348e83d4844775aa62f66b111e1a8",
-        "vendor\/react\/filesystem\/src\/Eio\/Adapter.php": "7be12dc2e5c6d1a033da5dddf64d3c89",
-        "vendor\/react\/filesystem\/src\/Eio\/Directory.php": "be1bc505a3b639e08311489a15bd0baf",
-        "vendor\/react\/filesystem\/src\/Eio\/EventStream.php": "3deb64538366c57d34f6fdae97423f3f",
-        "vendor\/react\/filesystem\/src\/Eio\/File.php": "6a4514e408881235727a21f12a48e1fd",
-        "vendor\/react\/filesystem\/src\/Eio\/NotExist.php": "f987f813fe76fd12d3351857cbec95f1",
-        "vendor\/react\/filesystem\/src\/Eio\/Poll.php": "e7f35ee6938f932f06928150f5cee3ac",
-        "vendor\/react\/filesystem\/src\/Eio\/StatTrait.php": "e4f55c00944b4794086a4b9c744bbb1c",
-        "vendor\/react\/filesystem\/src\/Factory.php": "5b72cbe23b41b5bb18cbf810e4f08ceb",
-        "vendor\/react\/filesystem\/src\/Fallback\/Adapter.php": "f76caa4401bef7813690479cad7ab861",
-        "vendor\/react\/filesystem\/src\/Fallback\/Directory.php": "8ed08474613eda224ed235f0451b93ab",
-        "vendor\/react\/filesystem\/src\/Fallback\/File.php": "c27ff8983d2320e9b5a36e2080859c08",
-        "vendor\/react\/filesystem\/src\/Fallback\/NotExist.php": "5ac4c07ba0945ed92f1cb18e200f8150",
-        "vendor\/react\/filesystem\/src\/Fallback\/StatTrait.php": "027fda0289b9016c7a3bae487d46371d",
-        "vendor\/react\/filesystem\/src\/FlagResolver.php": "ab7519ea7e69aec6a4efea7f72b11c01",
-        "vendor\/react\/filesystem\/src\/FlagResolverInterface.php": "fa6ce6f4995ddde8c09a78ec60b525f7",
-        "vendor\/react\/filesystem\/src\/ModeTypeDetector.php": "3562549500d2177376f2021b911e7ba8",
-        "vendor\/react\/filesystem\/src\/Node\/DirectoryInterface.php": "c2e5fd3076af90bf14847f68ce268041",
-        "vendor\/react\/filesystem\/src\/Node\/FileInterface.php": "893cc4663598562114f952c0887d4918",
-        "vendor\/react\/filesystem\/src\/Node\/NodeInterface.php": "ee53fad5936b1a5a0489414293bf5cb5",
-        "vendor\/react\/filesystem\/src\/Node\/NotExistInterface.php": "b6d553075465e924d6a33d9f2a978d32",
-        "vendor\/react\/filesystem\/src\/PollInterface.php": "7f5f2de4d6710f01ee1d6472d84dd4ef",
-        "vendor\/react\/filesystem\/src\/Stat.php": "bd16cb33d383a141d0188a2b997820e7",
-        "vendor\/react\/filesystem\/src\/TypeDetectorInterface.php": "ccc6c7573237efa943f8576dafec13f9",
-        "vendor\/react\/filesystem\/src\/Uv\/Adapter.php": "2bade6d994c00d65b223fa2a9dc15ae1",
-        "vendor\/react\/filesystem\/src\/Uv\/Directory.php": "e52cc484e37bc2320ec0bc64a7945d70",
-        "vendor\/react\/filesystem\/src\/Uv\/File.php": "6f791ae40df070831631467c24a7946b",
-        "vendor\/react\/filesystem\/src\/Uv\/NotExist.php": "b340d4e58c73c8671cfa23a7a078fd37",
-        "vendor\/react\/filesystem\/src\/Uv\/Poll.php": "25a5ceb026310760b690b76bb5a2c69a",
-        "vendor\/react\/filesystem\/src\/Uv\/StatTrait.php": "e5d91461ed144f0c9ada88e3eb6689ae",
-        "vendor\/react\/http\/src\/Browser.php": "a18161fa4b0f1d1b3e64b3417150d621",
-        "vendor\/react\/http\/src\/Client\/Client.php": "cbeaeff6c19c7d419e124b4b57dee101",
-        "vendor\/react\/http\/src\/HttpServer.php": "7165a9e8bac533829cc40b3f89b236a7",
-        "vendor\/react\/http\/src\/Io\/AbstractMessage.php": "12aa8c38df37fc76b940fb91ab11ddf7",
-        "vendor\/react\/http\/src\/Io\/AbstractRequest.php": "35511aa560e31747fda4d9a740888e41",
-        "vendor\/react\/http\/src\/Io\/BufferedBody.php": "1261a0fe00f1e38c45ccd95d0afa3947",
-        "vendor\/react\/http\/src\/Io\/ChunkedDecoder.php": "ee1f52ce03af181b3aa88392e24ed20a",
-        "vendor\/react\/http\/src\/Io\/ChunkedEncoder.php": "ea7fab56fb55d61ecf20b391ec70b868",
-        "vendor\/react\/http\/src\/Io\/ClientConnectionManager.php": "e16c38909606306bcb760c142e92a035",
-        "vendor\/react\/http\/src\/Io\/ClientRequestState.php": "f5a9e742816cff53ea3fc55a7a134815",
-        "vendor\/react\/http\/src\/Io\/ClientRequestStream.php": "ba143007eeb84d8721606cda8fc31208",
-        "vendor\/react\/http\/src\/Io\/Clock.php": "9e024d80876a1b35e844ee55c69bff0d",
-        "vendor\/react\/http\/src\/Io\/CloseProtectionStream.php": "e2cd968158bbe3286f7f036b2a928a0b",
-        "vendor\/react\/http\/src\/Io\/EmptyBodyStream.php": "0212cb155140426c7814388e4c1fd168",
-        "vendor\/react\/http\/src\/Io\/HttpBodyStream.php": "b54534ab695792bddbea3a7a67118f15",
-        "vendor\/react\/http\/src\/Io\/IniUtil.php": "f6a0738cd7ddc1f791279298e78ceb67",
-        "vendor\/react\/http\/src\/Io\/LengthLimitedStream.php": "d1e76135bc1be2fbbcde830b325cd329",
-        "vendor\/react\/http\/src\/Io\/MiddlewareRunner.php": "898d6db5dda3354aaafcae3dbaf27df0",
-        "vendor\/react\/http\/src\/Io\/MultipartParser.php": "da76820a062f0dd116c4ed015b74c4ac",
-        "vendor\/react\/http\/src\/Io\/PauseBufferStream.php": "76daebcdefef81f22641b4a08c067ea4",
-        "vendor\/react\/http\/src\/Io\/ReadableBodyStream.php": "152d292aa14fd28f4f430df072b31528",
-        "vendor\/react\/http\/src\/Io\/RequestHeaderParser.php": "e46b16748d42fa336b43522fca9a6ed0",
-        "vendor\/react\/http\/src\/Io\/Sender.php": "4f8f8e3957eea46ed4227a0bca92691d",
-        "vendor\/react\/http\/src\/Io\/StreamingServer.php": "7f1992affea7dd757a6ef446f3cb108c",
-        "vendor\/react\/http\/src\/Io\/Transaction.php": "5fa78e38322e2482d99082b24a1c42cd",
-        "vendor\/react\/http\/src\/Io\/UploadedFile.php": "9a05340fc36219019cdc289dc8efab74",
-        "vendor\/react\/http\/src\/Message\/Request.php": "e3f43035cf2531e9aa4bfb9ab4740d67",
-        "vendor\/react\/http\/src\/Message\/Response.php": "66a59743256a709e91e3e3d64fb950c0",
-        "vendor\/react\/http\/src\/Message\/ServerRequest.php": "6433f455c71e0267deae4e73c74a5851",
-        "vendor\/react\/http\/src\/Message\/Uri.php": "43136f668abf4388930aa47c6e839929",
-        "vendor\/react\/http\/src\/Middleware\/LimitConcurrentRequestsMiddleware.php": "e498222e163c747d541e19459dfbe266",
-        "vendor\/react\/http\/src\/Middleware\/RequestBodyBufferMiddleware.php": "df720f8790280dfbd24afb2074b28f68",
-        "vendor\/react\/http\/src\/Middleware\/RequestBodyParserMiddleware.php": "5ac6639f3d4fa40d40cbc10351390f3b",
-        "vendor\/react\/http\/src\/Middleware\/StreamingRequestMiddleware.php": "611a21620fd581b9660f5cb047e22ea5",
-        "vendor\/react\/http\/src\/Server.php": "cb3725ce8a289b2f7771bc209836fdec",
-        "vendor\/react\/socket\/src\/Connection.php": "91a369c406f0897be45c663f6b009e83",
-        "vendor\/react\/socket\/src\/ConnectionInterface.php": "cfb64abe68ac5667d15d03b4594569f7",
-        "vendor\/react\/socket\/src\/Connector.php": "17a3a274a6bcdeb2b0abb7b6dad877ea",
-        "vendor\/react\/socket\/src\/ConnectorInterface.php": "03247fadd5e8fc0d6c258097dac4b957",
-        "vendor\/react\/socket\/src\/DnsConnector.php": "1ffc82bf2b77f6131926c55f09c5a27c",
-        "vendor\/react\/socket\/src\/FdServer.php": "088d53ec1b9f77f190a368b6200807cd",
-        "vendor\/react\/socket\/src\/FixedUriConnector.php": "92ffdd94b9dec76253ba65c4a43887e3",
-        "vendor\/react\/socket\/src\/HappyEyeBallsConnectionBuilder.php": "7874ec88e8f1fd84dc5fe5e5b1759b42",
-        "vendor\/react\/socket\/src\/HappyEyeBallsConnector.php": "57d97f6fb2c716e8c1615700cc09da4b",
-        "vendor\/react\/socket\/src\/LimitingServer.php": "4b4c286bb4daad9a51cb5be39e324181",
-        "vendor\/react\/socket\/src\/SecureConnector.php": "786246a72108f51012fdbd4477dad01e",
-        "vendor\/react\/socket\/src\/SecureServer.php": "14d3cb6c2775097afbc233eb8a7b6973",
-        "vendor\/react\/socket\/src\/Server.php": "fd0c7f0e7b8605c3c8c5e86f716db31f",
-        "vendor\/react\/socket\/src\/ServerInterface.php": "840dd08a060bda3cb1b5706d1ff4cd32",
-        "vendor\/react\/socket\/src\/SocketServer.php": "afdb44e3d5537887e61392eccfc69613",
-        "vendor\/react\/socket\/src\/StreamEncryption.php": "7fd7a76612ab54970bb032137ab9f305",
-        "vendor\/react\/socket\/src\/TcpConnector.php": "eb6c77e494b543cf6acf0f7bedb76a88",
-        "vendor\/react\/socket\/src\/TcpServer.php": "5d224e1cc25a79a9a6e051585673dc11",
-        "vendor\/react\/socket\/src\/TimeoutConnector.php": "b2b417a792dfe6094e9761bdde6590c2",
-        "vendor\/react\/socket\/src\/UnixConnector.php": "e3e6612703d7e213361cca8ffe1c2372",
-        "vendor\/react\/socket\/src\/UnixServer.php": "690e4a73a7ef8390ab8aec0a235221ba",
-        "vendor\/wyrihaximus\/async-test-utilities\/src\/TimeOut.php": "5809fecd9c8e251aee1fdc3ef31847d0",
-        "vendor\/wyrihaximus\/phpstan-react\/src\/Async\/ReactAsync.php": "b0123d2d4eebdb40efce5b364d28dd73",
-        "vendor\/wyrihaximus\/phpstan-react\/src\/Collectors\/CallGraphKeys.php": "13ae256b05e2f359e461d42eee2bf6de",
-        "vendor\/wyrihaximus\/phpstan-react\/src\/Config\/RulesConfig.php": "19e67d9b8512f7460aab4fac6d536c5a",
-        "vendor\/wyrihaximus\/phpstan-react\/src\/EventLoop\/LoopGet.php": "8cfaea8d154cf57e4ffae65eb320616e",
-        "vendor\/wyrihaximus\/phpstan-react\/src\/EventLoop\/LoopInterfacePropertyViolation.php": "6897db84d58f861c3524e7ef0ffd1cab",
-        "vendor\/wyrihaximus\/phpstan-react\/src\/EventLoop\/LoopInterfaceType.php": "5e17583fdccad7d5927115711ced08f0",
-        "vendor\/wyrihaximus\/phpstan-react\/src\/Parser\/AsyncWrappedClosureVisitor.php": "1b8d66a9320b56c5d3875a247a980a1e",
-        "vendor\/wyrihaximus\/react-phpunit-run-tests-in-fiber\/src\/RunTestsInFibersTrait.php": "6aaf45a024f3150601a1237e18ccceb7",
-        "vendor\/wyrihaximus\/react-phpunit-run-tests-in-fiber\/src\/TimeOut.php": "cd54879af830073385948378f85af0e9",
-        "vendor\/wyrihaximus\/react-phpunit-run-tests-in-fiber\/src\/TimeOutInterface.php": "cd30f9e73cecb3d890228e3e1597d461"
+        "vendor\/react\/async\/src\/FiberFactory.php": "a0b8d139caea7557ea590bc71730d6a3",
+        "vendor\/react\/async\/src\/FiberInterface.php": "50f1eb1d797f2f9c850a39595234063e",
+        "vendor\/react\/async\/src\/FiberMap.php": "cb742b6c0b436beac4a6c3a6950e0e39",
+        "vendor\/react\/async\/src\/SimpleFiber.php": "6d314ee5032151fcdd2bf379f5f7acf6"
     },
-    "installedJsonHash": "7619e686617bda90ac9917f140765bf7"
+    "installedJsonHash": "8f9482f64513dab0a6c613f1b9fc047d"
 }

@@ -44,7 +44,7 @@ final class PsrStreamFactoryTest extends AsyncTestCase
     #[Test]
     public function createStreamFromResource(): void
     {
-        // STREAM_PF_UNIX is unavailable on Windows; INET pairs work there (PHP >= 7.4).
+        // Unix domain socket pairs are unavailable on Windows; INET pairs work there (PHP >= 7.4).
         $domain  = PHP_OS_FAMILY === 'Windows' ? STREAM_PF_INET : STREAM_PF_UNIX;
         $sockets = stream_socket_pair($domain, STREAM_SOCK_STREAM, STREAM_IPPROTO_IP);
         self::assertIsArray($sockets);
