@@ -1668,20 +1668,20 @@
     },
     "failedReflections": [
         "Mammatus\\OpenTelemetry\\Composer\\CodeGenerator",
-        "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SemanticConventionSuppressionStrategy\\SemanticConventionSuppressionContextKey",
-        "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SpanKindSuppressionStrategy\\SpanKindSuppressionContextKey",
-        "OpenTelemetry\\SDK\\Common\\Export\\Http\\ResponseBodyTooLargeException",
-        "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilder",
+        "OpenTelemetry\\SDK\\Common\\Attribute\\Attributes",
         "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesInterface",
         "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilderInterface",
-        "OpenTelemetry\\SDK\\Common\\Attribute\\Attributes"
+        "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilder",
+        "OpenTelemetry\\SDK\\Common\\Export\\Http\\ResponseBodyTooLargeException",
+        "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SemanticConventionSuppressionStrategy\\SemanticConventionSuppressionContextKey",
+        "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SpanKindSuppressionStrategy\\SpanKindSuppressionContextKey"
     ],
     "fileHashes": {
         "src\/Bootstrap.php": "e81d926d0cc6fe8c71354f9aeb89ffa2",
         "src\/Composer\/Collector.php": "0cfa18201cc52827599f8ac39bc00b41",
         "src\/Composer\/IsPackage.php": "f7a43d04cc98fa0e54de8fa5fc804fdb",
         "src\/Composer\/Item.php": "586a774f0ddebfb905cd14f5c1002e8a",
-        "src\/Composer\/MonkeyPatcher.php": "5c90ff4bd11add6b3c4ab9027c0e26ac",
+        "src\/Composer\/MonkeyPatcher.php": "fce396cce11dc5677f9d042cb24c7525",
         "src\/Composer\/Plugin.php": "f41317378bbd8b79439f065e8f552f16",
         "src\/Composer\/ProjectRoot.php": "d63d4343c784f27412eadbd1f2728631",
         "src\/Composer\/WithSpanCollector.php": "a183823384bd060d998611b9f49ceaaa",
@@ -1722,7 +1722,7 @@
         "vendor\/open-telemetry\/opentelemetry-auto-psr16\/src\/Psr16Instrumentation.php": "e32ce4307ad2eed7e6510228ab689a04",
         "vendor\/open-telemetry\/opentelemetry-auto-psr18\/src\/HeadersPropagator.php": "b739608ac5cee0192d80bbe807d2e9ed",
         "vendor\/open-telemetry\/opentelemetry-auto-psr18\/src\/Psr18Instrumentation.php": "ea299de6ef8ff1cc0ab7ba6c02be8baf",
-        "vendor\/open-telemetry\/opentelemetry-auto-psr6\/src\/Psr6Instrumentation.php": "39f9d741c129860199b288dc172c8b45",
+        "vendor\/open-telemetry\/opentelemetry-auto-psr6\/src\/Psr6Instrumentation.php": "32e3241bba3e40adc3589fadef169c27",
         "vendor\/open-telemetry\/opentelemetry-auto-reactphp\/src\/HeadersPropagator.php": "36ad06e88fd1a989009c73939930b324",
         "vendor\/open-telemetry\/opentelemetry-auto-reactphp\/src\/ReactPHPInstrumentation.php": "b3c73632589e87cc73b0691e9cdc5ed9",
         "vendor\/open-telemetry\/opentelemetry-logger-monolog\/src\/ConfigEnv\/HandlerEnvLoader.php": "39336b15e5841020a748f999e5770a88",
@@ -2091,5 +2091,5 @@
         "vendor\/react\/async\/src\/FiberMap.php": "cb742b6c0b436beac4a6c3a6950e0e39",
         "vendor\/react\/async\/src\/SimpleFiber.php": "6d314ee5032151fcdd2bf379f5f7acf6"
     },
-    "installedJsonHash": "8f9482f64513dab0a6c613f1b9fc047d"
+    "installedJsonHash": "c94cf28ec367cc465da3e6e8540f9fb3"
 }
