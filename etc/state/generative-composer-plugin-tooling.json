@@ -1668,20 +1668,20 @@
     },
     "failedReflections": [
         "Mammatus\\OpenTelemetry\\Composer\\CodeGenerator",
-        "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SemanticConventionSuppressionStrategy\\SemanticConventionSuppressionContextKey",
-        "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SpanKindSuppressionStrategy\\SpanKindSuppressionContextKey",
-        "OpenTelemetry\\SDK\\Common\\Export\\Http\\ResponseBodyTooLargeException",
-        "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilder",
+        "OpenTelemetry\\SDK\\Common\\Attribute\\Attributes",
         "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesInterface",
         "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilderInterface",
-        "OpenTelemetry\\SDK\\Common\\Attribute\\Attributes"
+        "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilder",
+        "OpenTelemetry\\SDK\\Common\\Export\\Http\\ResponseBodyTooLargeException",
+        "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SemanticConventionSuppressionStrategy\\SemanticConventionSuppressionContextKey",
+        "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SpanKindSuppressionStrategy\\SpanKindSuppressionContextKey"
     ],
     "fileHashes": {
         "src\/Bootstrap.php": "e81d926d0cc6fe8c71354f9aeb89ffa2",
         "src\/Composer\/Collector.php": "0cfa18201cc52827599f8ac39bc00b41",
         "src\/Composer\/IsPackage.php": "f7a43d04cc98fa0e54de8fa5fc804fdb",
         "src\/Composer\/Item.php": "586a774f0ddebfb905cd14f5c1002e8a",
-        "src\/Composer\/MonkeyPatcher.php": "5c90ff4bd11add6b3c4ab9027c0e26ac",
+        "src\/Composer\/MonkeyPatcher.php": "fce396cce11dc5677f9d042cb24c7525",
         "src\/Composer\/Plugin.php": "f41317378bbd8b79439f065e8f552f16",
         "src\/Composer\/ProjectRoot.php": "d63d4343c784f27412eadbd1f2728631",
         "src\/Composer\/WithSpanCollector.php": "a183823384bd060d998611b9f49ceaaa",
@@ -2091,5 +2091,5 @@
         "vendor\/react\/async\/src\/FiberMap.php": "cb742b6c0b436beac4a6c3a6950e0e39",
         "vendor\/react\/async\/src\/SimpleFiber.php": "6d314ee5032151fcdd2bf379f5f7acf6"
     },
-    "installedJsonHash": "8f9482f64513dab0a6c613f1b9fc047d"
+    "installedJsonHash": "8c52a656ae9df1f311c299180098c17c"
 }
