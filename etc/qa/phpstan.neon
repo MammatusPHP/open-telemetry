@@ -24,6 +24,20 @@ parameters:
 			identifier: ergebnis.noParameterWithNullableTypeDeclaration
 			path: ../../src/StreamTransportFactory.php
 		-
+			# TransportInterface declares these parameters; ergebnis/phpstan-rules 2.20 and up no longer reports them, older versions do
+			identifier: ergebnis.noParameterWithNullDefaultValue
+			paths:
+				- ../../src/PsrTransport.php
+				- ../../src/StreamTransport.php
+			reportUnmatched: false
+		-
+			# Same as above
+			identifier: ergebnis.noParameterWithNullableTypeDeclaration
+			paths:
+				- ../../src/PsrTransport.php
+				- ../../src/StreamTransport.php
+			reportUnmatched: false
+		-
 			identifier: missingType.iterableValue
 			path: ../../src/PsrTransport.php
 		-
@@ -32,6 +46,10 @@ parameters:
 		-
 			identifier: staticMethod.internal
 			path: ../../tests/WithInMemoryTracer.php
+		-
+			# Hooks reads these through reflection
+			message: '#^Property .+ is (never read|never written|unused)#'
+			path: ../../tests/WithSpan/Fixture/*
 		-
 			message: '#.*blocks the event loop.*#'
 			path: ../../tests/**

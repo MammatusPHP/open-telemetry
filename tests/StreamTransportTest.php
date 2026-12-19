@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mammatus\Tests\OpenTelemetry;
 
+use ArrayObject;
 use Mammatus\OpenTelemetry\StreamTransport;
 use PHPUnit\Framework\Attributes\Test;
 use React\Stream\ThroughStream;
@@ -22,16 +23,17 @@ final class StreamTransportTest extends AsyncTestCase
     #[Test]
     public function sendWritesPayloadToStream(): void
     {
-        $stream  = new ThroughStream();
-        $written = null;
-        $stream->on('data', static function (string $chunk) use (&$written): void {
-            $written = $chunk;
+        $stream = new ThroughStream();
+        /** @var ArrayObject<int, string> $written */
+        $written = new ArrayObject();
+        $stream->on('data', static function (string $chunk) use ($written): void {
+            $written[] = $chunk;
         });
 
         $transport = new StreamTransport($stream, 'application/x-protobuf');
 
         self::assertNull($transport->send('payload')->await());
-        self::assertSame('payload', $written);
+        self::assertSame(['payload'], $written->getArrayCopy());
     }
 
     #[Test]
