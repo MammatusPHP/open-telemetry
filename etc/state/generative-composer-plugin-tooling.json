@@ -1668,13 +1668,13 @@
     },
     "failedReflections": [
         "Mammatus\\OpenTelemetry\\Composer\\CodeGenerator",
-        "OpenTelemetry\\SDK\\Common\\Export\\Http\\ResponseBodyTooLargeException",
-        "OpenTelemetry\\SDK\\Common\\Attribute\\Attributes",
-        "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesInterface",
-        "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilderInterface",
-        "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilder",
+        "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SpanKindSuppressionStrategy\\SpanKindSuppressionContextKey",
         "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SemanticConventionSuppressionStrategy\\SemanticConventionSuppressionContextKey",
-        "OpenTelemetry\\SDK\\Trace\\SpanSuppression\\SpanKindSuppressionStrategy\\SpanKindSuppressionContextKey"
+        "OpenTelemetry\\SDK\\Common\\Export\\Http\\ResponseBodyTooLargeException",
+        "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilder",
+        "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesInterface",
+        "OpenTelemetry\\SDK\\Common\\Attribute\\Attributes",
+        "OpenTelemetry\\SDK\\Common\\Attribute\\AttributesBuilderInterface"
     ],
     "fileHashes": {
         "src\/Bootstrap.php": "e81d926d0cc6fe8c71354f9aeb89ffa2",
@@ -2091,5 +2091,5 @@
         "vendor\/react\/async\/src\/FiberMap.php": "cb742b6c0b436beac4a6c3a6950e0e39",
         "vendor\/react\/async\/src\/SimpleFiber.php": "6d314ee5032151fcdd2bf379f5f7acf6"
     },
-    "installedJsonHash": "c94cf28ec367cc465da3e6e8540f9fb3"
+    "installedJsonHash": "0c0fad3e0850eea8c05a734d0885278a"
 }
