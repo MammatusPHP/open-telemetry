@@ -46,7 +46,7 @@
     "wyrihaximus/generative-composer-plugin-tooling": "^1.9.2"
   },
   "require-dev": {
-    "wyrihaximus/async-test-utilities": "^14.10.0",
+    "wyrihaximus/async-test-utilities": "^15.0.0",
     "wyrihaximus/makefiles": "^0.16.4"
   },
   "autoload": {
