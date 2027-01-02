@@ -456,6 +456,7 @@
         "StringValue",
         "Stringable",
         "Struct",
+        "StructArmed",
         "Syntax",
         "Testcontainers",
         "Text",
