@@ -44,7 +44,7 @@ On `composer install`, dependent packages that call `React\Async\async` are rewr
 
 The MIT License (MIT)
 
-Copyright © 2026 Cees-Jan Kiewiet
+Copyright © 2027 Cees-Jan Kiewiet
 
 <!-- vale write-good = NO -->
 <!-- vale proselint.CurlyQuotes = NO -->

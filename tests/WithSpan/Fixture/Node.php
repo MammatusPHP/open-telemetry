@@ -10,7 +10,7 @@ use OpenTelemetry\API\Instrumentation\SpanAttribute;
 final readonly class Node
 {
     #[SpanAttribute]
-    public Node $next;
+    public self $next;
 
     public function __construct(
         #[SpanAttribute]
